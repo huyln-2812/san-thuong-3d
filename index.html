@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>NhaPho_SanThuong22</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+        <meta name="generator" content="FreeCAD 1.1.4">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                background: #ffffff; /* Old browsers */
+                background: -moz-linear-gradient(top, #e3e9fc 0%, #ffffff 70%, #e2dab3 100%); /* FF3.6-15 */
+                background: -webkit-linear-gradient(top, #e3e9fc 0%,#ffffff 70%,#e2dab3 100%); /* Chrome10-25, Safari5.1-6 */
+                background: linear-gradient(to bottom, #e3e9fc 0%,#ffffff 70%,#e2dab3 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+                width: 100vw;
+                height: 100vh;
+            }
+            canvas { display: block; }
+            #mainCanvas {
+                width: 100%;
+                height: 100%;
+            }
+            #arrowCanvas  {
+                position: absolute;
+                left: 0px;
+                bottom: 0px;
+                width: 150px;
+                height: 150px;
+                z-index: 100;
+            }
+            select { width: 170px; }
+        </style>
+    </head>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+            }
+        }
+    </script>
+    <body>
+        <canvas id="mainCanvas"></canvas>
+        <canvas id="arrowCanvas"></canvas>
+        <script type="module">
+            // Direct from mrdoob: https://www.jsdelivr.com/package/npm/three
+            import * as THREE from 'three'
+            import { OrbitControls } from     'three/addons/controls/OrbitControls.js';
+            import { GUI } from               'three/addons/libs/lil-gui.module.min.js';
+            import { Line2 } from             'three/addons/lines/Line2.js';
+            import { LineMaterial } from      'three/addons/lines/LineMaterial.js';
+            import { LineGeometry } from      'three/addons/lines/LineGeometry.js';
+            import { EdgeSplitModifier } from 'three/addons/modifiers/EdgeSplitModifier.js';
+
+            const data = {"camera":{"type":"Orthographic","focalDistance":250.0,"position_x":10041.1708984375,"position_y":8310.638671875,"position_z":2998.8642578125},"file":{},"objects":[{"name":"Th\u00e2n nh\u00e0 (t\u1ea7ng d\u01b0\u1edbi)","color":"#edede8","opacity":1.0,"verts":"1ddcddbdhcdhbfdbfdcfhcfhbghbgdbghagdaedbehbehaeda","facets":"1abccbdefgeghafbfebgcdhgdcgaagfhdbhbeijkjlkmnopmompjjplonioikinjjnmoklolp","wires":["1dhbdhcddcddbdhb","1fhbfhcfdcfdbfhb","1fdbddbddcfdcfdb","1fhbdhbdhcfhcfhb","1fhcfdcddcdhcfhc","1fhbfdbddbdhbfhb","1ghaghbgdbgdagha","1ehaehbedbedaeha","1edagdagdbedbeda","1ehaghaghbehbeha","1ehbedbgdbghbehb","1ehaedagdaghaeha"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx"],"floats":"=(Lq_]JvRaTu:Ezba0Uv~@yi|,]Cc5Uv4mUverLv~@yi&n53j:Tv"},{"name":"S\u00e0n th\u1ea5p (ph\u00f2ng k\u00ednh, v\u01b0\u1eddn)","color":"#93938e","opacity":1.0,"verts":"1ccbccacgbcgafcafcbfgbfgadcbdcadgbdgaecaecbegbega","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbeijkkjlmnomopnmiimjpokpklknikonmljplm","wires":["1cgacgbccbccacga","1fgafgbfcbfcafga","1fcaccaccbfcbfca","1fgacgacgbfgbfga","1fgbfcbccbcgbfgb","1fgafcaccacgafga","1dgadgbdcbdcadga","1egaegbecbecaega","1ecadcadcbecbeca","1egadgadgbegbega","1egbecbdcbdgbegb","1egaecadcadgaega"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx"],"floats":"HAMq!4Uvd{(I7fKvA]Tv:mX3u2eu~@yiVwaW2}TvRaTu"},{"name":"T\u01b0\u1eddng ng\u0103n 2 \u0111\u1ea7u s\u00e2n th\u01b0\u1ee3ng","color":"#727272","opacity":1.0,"verts":"1fbafbefhafhegbegbaghaghecbacbechachedbedbadhadhe","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbeijkkjlmnomopnmiimjpokpklkoiionpljpjm","wires":["1fhefhafbafbefhe","1gheghagbagbeghe","1gbefbefbagbagbe","1ghefhefhaghaghe","1ghagbafbafhagha","1ghegbefbefheghe","1chechacbacbeche","1dhedhadbadbedhe","1dbecbecbadbadbe","1dhechechadhadhe","1dhadbacbachadha","1dhedbecbechedhe"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx"],"floats":"HAMq+4Uvb0Uv:]pEA]Tv:mX3(&juI5Uv(5Nv2houf0Uv4mUvguJv"},{"name":"T\u01b0\u1eddng h\u00f4ng th\u1ea5p (tr\u01b0\u1edbc & sau)","color":"#edede8","opacity":1.0,"verts":"1clacmbcmaclbkmbklakmaklbelaembemaelbimbilaimailbccaccbjcbjcajmajmbhcahcbhmahmbicbicacdacdbfcbfcafdafdbgcagcbgdagdbidaidb","facets":"1adbefghfeafdfhdegbcgaagfebdedhijkiljpnmnpiiplmkjkoiionmjlmlpstusuvtsrvubcuqqutvbrvrswxyyxzBxwzoyyowwoBmzxmxACrDEFGEGHFErDGCHGDCGqqGFHDrHrEIJKKJLAMNIAJNMKNKLKBIKMBALJNLA","wires":["1cmbcmaclaclbcmb","1kmbkmaklaklbkmb","1klbclbclaklaklb","1kmbcmbcmakmakmb","1kmaklaclacmakma","1kmbklbclbcmbkmb","1embemaelaelbemb","1imbimailailbimb","1ilbelbelailailb","1imbembemaimaimb","1imailaelaemaima","1imbilbelbembimb","1cmbcmaccaccbcmb","1jmbjmajcajcbjmb","1jcbccbccajcajcb","1jmbcmbcmajmajmb","1jmajcaccacmajma","1jmbjcbccbcmbjmb","1hmbhmahcahcbhmb","1imbimaicaicbimb","1icbhcbhcaicaicb","1imbhmbhmaimaimb","1imaicahcahmaima","1imbicbhcbhmbimb","1cdbcdaccaccbcdb","1fdbfdafcafcbfdb","1fcbccbccafcafcb","1fdbcdbcdafdafdb","1fdafcaccacdafda","1fdbfcbccbcdbfdb","1gdbgdagcagcbgdb","1idbidaicaicbidb","1icbgcbgcaicaicb","1idbgdbgdaidaidb","1idaicagcagdaida","1idbicbgcbgdbidb"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-"],"floats":"HAMq&4Uv(5Nvq5~t-HKvb0UvRsJFH]TvRaTu,hFcb0Uv*)C%i^Tv(5NvKtguI5Uv(5Nv7Npuf0Uv4mUvguJv"},{"name":"T\u01b0\u1eddng gi\u00e1p nh\u00e0 b\u00ean (ph\u00f2ng k\u00ednh)","color":"#edede8","opacity":1.0,"verts":"1fcafdbfdafcbhdbhcahdahcbecaedbedaecbgdbgcagdagcb","facets":"1abcadbefghfefhaahdegcecbcgaagfebdedhijkiljmnopnmnpiiplmokmkjkoiionmjlmlp","wires":["1fdbfdaftafsafrafqafpafoafnafmaflafkafjafiafcafcbfdb","1hdbhdahtahsahrahqahpahoahnahmahlahkahjahiahcahcbhdb","1hcbfcbfcahcahcb","1hdbfdbfdahdahdb","1hdahcafcafdahda","1hdbhcbfcbfdbhdb","1edbedaetaesaeraeqaepaeoaenaemaelaekaejaeiaecaecbedb","1gdbgdagtagsagragqagpagoagnagmaglagkagjagiagcagcbgdb","1gcbecbecagcagcb","1gdbedbedagdagdb","1gdagcaecaedagda","1gdbgcbecbedbgdb"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx"],"floats":"HAMq%4UvRaTuk,Zbf!cu|4Uvy(+#ZLKv~@yicnSEI5Uv(5Nv}(quecUvi0Uv0{d(q$Fgp9MvfnL+r;Ok[@4{};Q2Q_._W;8/$^N]b_1gHT4F5r6+"},{"name":"G\u1ea1ch l\u00e1t \u0111\u1ecf","color":"#cc6644","opacity":1.0,"verts":"1fgbfdbfgcfdcedbegbegcedc","facets":"1abcbdcefghegehbbhdgfagacafbbfegcdgdh","wires":["1fgcfgbfdbfdcfgc","1egcegbedbedcegc","1edcfdcfdbedbeda","1egcfgcfgbegbega","1egbedbfdbfgbegb","1egcedcfdcfgcegc"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"W%;o3O|t+4Uvb0Uv(5Nvyedu~@yi|)VX@|TvRaTu"},{"name":"Lan can h\u00f4ng","color":"#edede8","opacity":1.0,"verts":"1deadecdfadfcbecbeabfabfc","facets":"1abccbdefgeghfeaaebhgchcdcfacgfedbhde","wires":["1dfcdfadeadecdfc","1bfcbfabeabecbfc","1becdecdeabeabec","1bfcdfcdfabfabfc","1bfabeadeadfabfa","1bfcbecdecdfcbfc"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"=(LqyKKvRaTuROqdn|TvRaTuqWaeV5Uv(5Nv6#?t"},{"name":"G\u1edd gi\u00e1p nh\u00e0 b\u00ean","color":"#727272","opacity":1.0,"verts":"1fbafbefcafcedbedbadcadce","facets":"1abccbdefgeghfeaaebhgchcdcfacgfedbhde","wires":["1fcefcafbafbefce","1dcedcadbadbedce","1dbefbefbadbadbe","1dcefcefcadcadce","1dcadbafbafcadca","1dcedbefbefcedce"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"=(Lq7fKvh]Tv~@yitV:Cv5UvRaTuP^:dE4Uv"},{"name":"T\u1ea5m \u0111\u00e1 tr\u1eafng","color":"#edede8","opacity":1.0,"verts":"1ecaecbedaedbfcbfcafdafdb","facets":"1abccbdefgeghafbfebgcdhgdacfcgfdbehde","wires":["1edbedaecaecbedb","1fdbfdafcafcbfdb","1fcbecbecafcafcb","1fdbedbedafdafdb","1fdafcaecaedafda","1fdbfcbecbedbfdb"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"RaTu.j9c&%Kv~@yiycKQ2}TvRaTu.&CeE4Uv"},{"name":"\u1ed0ng n\u01b0\u1edbc d\u1ecdc lan can","color":"#edede8","opacity":1.0,"verts":"2 aub[c Pub[c P]c^c a]c^c a_c,c P_c,c a.c{c P.c{c a|c}c P|c}c a~c`c P~c`c Padbd aadbd acddd Pcddd aedfd Pedfd Pgdhd agdhd aidjd Pidjd akdld Pkdld amdnd Pmdnd aodpd Podpd aqdrd Pqdrd asdtd Psdtd audvd Pudvd Pwdxd awdxd aydzd Pydzd PAdBd aAdBd aCdDd PCdDd aEdFd PEdFd PGdHd aGdHd aIdJd PIdJd aKdLd PKdLd aMdNd PMdNd POdPd aOdPd aQdRd PQdRd aSdTd PSdTd PUdVd aUdVd aWdXd PWdXd aYdZd PYdZd PYd1d aYd1d aWd2d PWd2d aUd3d PUd3d aSd4d PSd4d aQd5d PQd5d POd6d aOd6d PMd7d aMd7d aKd8d PKd8d PId9d aId9d aGd0d PGd0d aEd!d PEd!d PCd#d aCd#d aAd$d PAd$d ayd%d Pyd%d awd&d Pwd&d Pud(d aud(d Psd)d asd)d aqd*d Pqd*d aod+d Pod+d Pmd-d amd-d Pkd:d akd:d aid;d Pid;d Pgd/d agd/d Ped=d aed=d Pcd>d acd>d aad?d Pad?d P~c@d a~c@d a|c[d P|c[d a.c]d P.c]d a_c^d P_c^d P]c_d a]c_d Pub b aub b P,d_d a,d_d a.d^d P.d^d P{d]d a{d]d P|d[d a|d[d a}d@d P}d@d P~d?d a~d?d P`d>d a`d>d aae=d Pae=d Pbe/d abe/d ace;d Pce;d Pde:d ade:d aee-d Pee-d afe+d Pfe+d age*d Pge*d Phe)d ahe)d aie(d Pie(d aje&d Pje&d Pke%d ake%d Ple$d ale$d ame#d Pme#d ane!d Pne!d Poe0d aoe0d ape9d Ppe9d Pqe8d aqe8d Pre7d are7d ase6d Pse6d ate5d Pte5d Pue4d aue4d ave3d Pve3d awe2d Pwe2d axe1d Pxe1d PxeZd axeZd PweXd aweXd PveVd aveVd aueTd PueTd PteRd ateRd asePd PsePd PreNd areNd aqeLd PqeLd apeJd PpeJd aoeHd PoeHd PneFd aneFd ameDd PmeDd aleBd PleBd Pkezd akezd ajexd Pjexd Pievd aievd ahetd Phetd Pgerd agerd afepd Pfepd Peend aeend adeld Pdeld acejd Pcejd abehd Pbehd Paefd aaefd P`ddd a`ddd P~dbd a~dbd P}d`c a}d`c a|d}c P|d}c a{d{c P{d{c P.d,c a.d,c a,d^c P,d^c","facets":"2 a b c d a c e c f e d c g f h g e f i h j i g h k j l k l m k i j n k m o m p o n m q p r q r s q o p t q s u s v u t s w u v w v x y w x y x z A y z A z B C A B C B D E C D E D F G E F G F H G H I J G I K J I K I L K L M N K M O N M O M P Q O P Q P R Q R S T Q S U S V U T S W V X W U V Y X Z Y Z 1 Y W X 2 Y 1 3 1 4 3 2 1 5 4 6 5 6 7 5 3 4 8 5 7 9 7 0 9 8 7 ! 0 # ! # $ ! 9 0 % ! $ & $ ( & % $ ) ( * ) & ( + * - + ) * : - ; : ; / : + - = : / = / > ? = > @ ? > @ > [ @ [ ] ^ @ ] _ ^ ] _ ] , . _ , . , { . { | } . | ~ } | ~ | `ab ~ `ab `bbcbabbbcbbbdbcbdbebfbcbebfbebgbhbfbgbibhbgbibgbjbkbibjbkbjblbkblbmbnbkbmbnbmbobpbnbobqbpbobqbobrbqbrbsbtbqbsbtbsbubvbtbubvbubwbxbvbwbybxbwbybwbzbybzbAbBbybAbCbAbDbCbBbAbEbDbFbEbCbDbGbFbHbGbHbIbGbEbFbJbGbIbJbIbKbLbJbKbLbKbMbNbLbMbObNbMbObMbPbObPbQbRbObQbRbQbSbTbRbSbUbTbSbUbSbVbUbVbWbXbUbWbXbWbYbZbXbYb1bZbYb1bYb2b1b2b3b4b1b3b5b4b3b5b3b6b5b6b7b8b5b7b9b7b0b9b8b7b!b0b#b!b9b0b$b#b%b$b%b&b$b!b#b(b$b&b)b&b*b)b(b&b+b*b-b+b-b:b+b)b*b;b:b/b;b+b:b=b;b/b>b/b?b>b=b/b@b?b[b@b[b]b@b>b?b^b@b]b_b]b,b_b,b.b_b^b]b{b_b.b{b.b|b}b{b|b~b}b|b~b|b`bac~b`bac`bbcacbcccdcacccecccfcecdcccgcfchcgcecfcichcjcicjckcicgchclckcmclcickcncmcocnclcmcpcncocqcocrcqcrcscqcpcoctcqcscucscvcucvcwcuctcscxcucwcycwczcycxcwcAczcBcAcyczcCcBcDcCcDcEcCcAcBcFcCcEcGcEcHcGcFcEcIcHcJcIcJcKcIcGcHcLcIcKcMcKcNcMcNcOcMcLcKcPcMcOcQcOcRcQcRcScQcPcOcTcQcScUcTcScUcScVcUcVcWcXcUcWcYcXcWcYcWcZc1cYcZc1cZc2c3c1c2c3c2c4c3c4c5c6c3c5c6c5c7c8c6c7c8c7c9c0c8c9c0c9c!c#c0c!c$c#c!c$c!c%c&c$c%c&c%c(c&c(c)c*c&c)c+c)c-c+c*c)c a-c b a+c-c;b)b+b8b9b!b8b!b$b@b;b=b@b=b>b1b4b5b{b^b_bXb1b5bXbZb1bXb5b8bac}b~bRbTbUbObRbUbLbNbObLbObUbEbGbJbqciclcqclcncqcncpcBbCbEbBbEbJbybJbLbybBbJbxctcucxbybLbyctcxcycqctcAcqcyctbxbLbtbvbxbtbLbUbqb8b$bqbXb8bqbtbUbqbUbXbqb$b(bnbpbqbibkbnbMcCcFcMcFcGcMcGcIcMcIcLchbibnbhbnbqbcbfbhb ~cbhb ~)b;b ~abcb ~hbqb ~(b)b ~qb(b } ~;b };b@bYcTcUcYcUcXc1cTcYc ^ _ . ^ . } ^^b{b ^ }@b ^}bac ^@b^b ^{b}b ^acdc ^dcec @ ^ec8cQcTc8c1c3c8c3c6c8cTc1c = ? @ = @ec#c8c0c + : =&c#c$c&cQc8c&c8c#c*cQc&c*cMcPc*cPcQc & ) + & + = % & = %ecgc %gcic % =ec g a d g d e g+c a 5icqc 5 8 9 5 9 ! 5 ! % 5 %ic 3 5qc k g i k+c g 2AcCc 2 3qc 2qcAc U W Y U Y 2 Q T U Q U 2 w k n w n o w o q w q t w t u O 2Cc OCcMc O Q 2 A w y K N O K OMc C k w C w A J KMc E+c k E*c+c E k C GMc*c G*c E G JMc*b:b-b0b7b#b#b7b%b:b[b/b/b[b?b3b2b6b]b.b,b2bWb6bYbWb2b6bWb7b|bbc`bSbQbVbQbPbVbMbKbPbPbKbVbHbFbIbjcrckckcrcmcmcrcocDbAbFbFbAbIbIbzbKbAbzbIbscwcvczbwbKbsczcwcrczcscrcBczcwbsbKbubsbwbKbsbVb7brb%bWbrb7bsbrbVbVbrbWb%brb&bobmbrblbjbmbDcNcEcEcNcHcHcNcJcJcNcKcjbgbmbmbgbrbebdbgbdb `gb*b `:bbb `dbgb `rb&b `*brb `&b ` |:b:b |[bScZcVcVcZcWcSc2cZc , ] { { ] |]b ].b | ][b|b ]bc[b ]]b.b ]|bbc ]cccc ]fc ] [fcRc7cSc2c7c4c4c7c5cSc7c2c > / [ [ /fc7c!c9c ; - /!c(c%cRc(c7c7c(c!cRc)c(cNc)cOcOc)cRc * ( - - ( / ( $ /fc $hchc $jc / $fc b h c c h f-c h bjc 6rc 7 6 0 0 6 # # 6 $ $ 6jc 6 4rc h l j-c l hBc 1Dc 4 1rcrc 1Bc X V Z Z V 1 S R V V R 1 l x m m x p p x r r x s s x v 1 PDcDc PNc R P 1 x B z M L P P LNc l D x x D B L INc-c F l)c F-c l F DNc H)c)c H F I HNc","wires":["2 Pub[c aub[c avb@c awb?c axb>c ayb=c azb/c aAb;c aBb:c aCb-c aDb+c aEb*c aFb)c aGb(c aHb&c aIb%c aJb$c aKb#c aLb!c aMb0c aNb9c aOb8c aPb7c aQb6c aRb5c aSb4c aTb3c aUb2c aVb1c aWbZc aXbYc aYbXc aZbWc a1bVc a2bUc a3bTc a4bSc a5bRc a6bQc a7bPc a8bOc a9bNc a0bMc a!bLc a#bKc a$bJc a%bIc a&bHc a(bGc a)bFc a*bEc a+bDc a-bCc a:bBc a;bAc a/bzc a=byc a>bxc a?bwc a@bvc a[buc a]btc a^bsc a_brc a,bqc a.bpc a,boc a_bnc a^bmc a]blc a[bkc a@bjc a?bic a>bhc a=bgc a/bfc a;bec a:bdc a-bcc a+bbc a*bac a)b`b a(b~b a&b}b a%b|b a$b{b a#b T a!b S a0b R a9b Q a8b O a7b N a6b M a5b L a4b K a3b J a2b I a1b H aZb G aYb F aXb E aWb D aVb C aUb B aTb A aSb z aRb y aQb x aPb w aOb v aNb u aMb t aLb s aKb r aJb q aIb p aHb o aGb n aFb m aEb l aDb k aCb j aBb i aAb h azb g ayb f axb e awb d avb c aub b atb c asb d arb e aqb f apb g aob h anb i amb j alb k akb l ajb m aib n ahb o agb p afb q aeb r adb s acb t abb u aab v a ` w a ~ x a } y a | z a { A a . B a , C a _ D a ^ E a ] F a [ G a @ H a ? I a > J a = K a / L a ; M a : N a - O a + Q a * R a ) S a ( T a &{b a %|b a $}b a #~b a !`b a 0ac a 9bc a 8cc a 7dc a 6ec a 5fc a 4gc a 3hc a 2ic a 1jc a Zkc a Ylc a Xmc a Wnc a Voc a Upc a Vqc a Wrc a Xsc a Ytc a Zuc a 1vc a 2wc a 3xc a 4yc a 5zc a 6Ac a 7Bc a 8Cc a 9Dc a 0Ec a !Fc a #Gc a $Hc a %Ic a &Jc a (Kc a )Lc a *Mc a +Nc a -Oc a :Pc a ;Qc a /Rc a =Sc a >Tc a ?Uc a @Vc a [Wc a ]Xc a ^Yc a _Zc a ,1c a .2c a {3c a |4c a }5c a ~6c a `7c aab8c abb9c acb0c adb!c aeb#c afb$c agb%c ahb&c aib(c ajb)c akb*c alb+c amb-c anb:c aob;c apb/c aqb=c arb>c asb?c atb@c aub[c","2 aub[c atb@c asb?c arb>c aqb=c apb/c aob;c anb:c amb-c alb+c akb*c ajb)c aib(c ahb&c agb%c afb$c aeb#c adb!c acb0c abb9c aab8c a `7c a ~6c a }5c a |4c a {3c a .2c a ,1c a _Zc a ^Yc a ]Xc a [Wc a @Vc a ?Uc a >Tc a =Sc a /Rc a ;Qc a :Pc a -Oc a +Nc a *Mc a )Lc a (Kc a &Jc a %Ic a $Hc a #Gc a !Fc a 0Ec a 9Dc a 8Cc a 7Bc a 6Ac a 5zc a 4yc a 3xc a 2wc a 1vc a Zuc a Ytc a Xsc a Wrc a Vqc a Upc a Voc a Wnc a Xmc a Ylc a Zkc a 1jc a 2ic a 3hc a 4gc a 5fc a 6ec a 7dc a 8cc a 9bc a 0ac a !`b a #~b a $}b a %|b a &{b a ( T a ) S a * R a + Q a - O a : N a ; M a / L a = K a > J a ? I a @ H a [ G a ] F a ^ E a _ D a , C a . B a { A a | z a } y a ~ x a ` w aab v abb u acb t adb s aeb r afb q agb p ahb o aib n ajb m akb l alb k amb j anb i aob h apb g aqb f arb e asb d atb c aub b avb c awb d axb e ayb f azb g aAb h aBb i aCb j aDb k aEb l aFb m aGb n aHb o aIb p aJb q aKb r aLb s aMb t aNb u aOb v aPb w aQb x aRb y aSb z aTb A aUb B aVb C aWb D aXb E aYb F aZb G a1b H a2b I a3b J a4b K a5b L a6b M a7b N a8b O a9b Q a0b R a!b S a#b T a$b{b a%b|b a&b}b a(b~b a)b`b a*bac a+bbc a-bcc a:bdc a;bec a/bfc a=bgc a>bhc a?bic a@bjc a[bkc a]blc a^bmc a_bnc a,boc a.bpc a,bqc a_brc a^bsc a]btc a[buc a@bvc a?bwc a>bxc a=byc a/bzc a;bAc a:bBc a-bCc a+bDc a*bEc a)bFc a(bGc a&bHc a%bIc a$bJc a#bKc a!bLc a0bMc a9bNc a8bOc a7bPc a6bQc a5bRc a4bSc a3bTc a2bUc a1bVc aZbWc aYbXc aXbYc aWbZc aVb1c aUb2c aTb3c aSb4c aRb5c aQb6c aPb7c aOb8c aNb9c aMb0c aLb!c aKb#c aJb$c aIb%c aHb&c aGb(c aFb)c aEb*c aDb+c aCb-c aBb:c aAb;c azb/c ayb=c axb>c awb?c avb@c aub[c","2 Pub[c Pvb@c Pwb?c Pxb>c Pyb=c Pzb/c PAb;c PBb:c PCb-c PDb+c PEb*c PFb)c PGb(c PHb&c PIb%c PJb$c PKb#c PLb!c PMb0c PNb9c POb8c PPb7c PQb6c PRb5c PSb4c PTb3c PUb2c PVb1c PWbZc PXbYc PYbXc PZbWc P1bVc P2bUc P3bTc P4bSc P5bRc P6bQc P7bPc P8bOc P9bNc P0bMc P!bLc P#bKc P$bJc P%bIc P&bHc P(bGc P)bFc P*bEc P+bDc P-bCc P:bBc P;bAc P/bzc P=byc P>bxc P?bwc P@bvc P[buc P]btc P^bsc P_brc P,bqc P.bpc P,boc P_bnc P^bmc P]blc P[bkc P@bjc P?bic P>bhc P=bgc P/bfc P;bec P:bdc P-bcc P+bbc P*bac P)b`b P(b~b P&b}b P%b|b P$b{b P#b T P!b S P0b R P9b Q P8b O P7b N P6b M P5b L P4b K P3b J P2b I P1b H PZb G PYb F PXb E PWb D PVb C PUb B PTb A PSb z PRb y PQb x PPb w POb v PNb u PMb t PLb s PKb r PJb q PIb p PHb o PGb n PFb m PEb l PDb k PCb j PBb i PAb h Pzb g Pyb f Pxb e Pwb d Pvb c Pub b Ptb c Psb d Prb e Pqb f Ppb g Pob h Pnb i Pmb j Plb k Pkb l Pjb m Pib n Phb o Pgb p Pfb q Peb r Pdb s Pcb t Pbb u Pab v P ` w P ~ x P } y P | z P { A P . B P , C P _ D P ^ E P ] F P [ G P @ H P ? I P > J P = K P / L P ; M P : N P - O P + Q P * R P ) S P ( T P &{b P %|b P $}b P #~b P !`b P 0ac P 9bc P 8cc P 7dc P 6ec P 5fc P 4gc P 3hc P 2ic P 1jc P Zkc P Ylc P Xmc P Wnc P Voc P Upc P Vqc P Wrc P Xsc P Ytc P Zuc P 1vc P 2wc P 3xc P 4yc P 5zc P 6Ac P 7Bc P 8Cc P 9Dc P 0Ec P !Fc P #Gc P $Hc P %Ic P &Jc P (Kc P )Lc P *Mc P +Nc P -Oc P :Pc P ;Qc P /Rc P =Sc P >Tc P ?Uc P @Vc P [Wc P ]Xc P ^Yc P _Zc P ,1c P .2c P {3c P |4c P }5c P ~6c P `7c Pab8c Pbb9c Pcb0c Pdb!c Peb#c Pfb$c Pgb%c Phb&c Pib(c Pjb)c Pkb*c Plb+c Pmb-c Pnb:c Pob;c Ppb/c Pqb=c Prb>c Psb?c Ptb@c Pub[c"],"faceColors":[],"facesToFacets":["2 a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 1 2 3 4 5 6 7 8 9 0 ! # $ % & ( ) * + - : ; / = > ? @ [ ] ^ _ , . { | } ~ `abbbcbdbebfbgbhbibjbkblbmbnbobpbqbrbsbtbubvbwbxbybzbAbBbCbDbEbFbGbHbIbJbKbLbMbNbObPbQbRbSbTbUbVbWbXbYbZb1b2b3b4b5b6b7b8b9b0b!b#b$b%b&b(b)b*b+b-b:b;b/b=b>b?b@b[b]b^b_b,b.b{b|b}b~b`bacbcccdcecfcgchcicjckclcmcncocpcqcrcsctcucvcwcxcyczcAcBcCcDcEcFcGcHcIcJcKcLcMcNcOcPcQcRcScTcUcVcWcXcYcZc1c2c3c4c5c6c7c8c9c0c!c#c$c%c&c(c)c*c+c-c","2:c;c/c=c>c?c@c[c]c^c_c,c.c{c|c}c~c`cadbdcdddedfdgdhdidjdkdldmdndodpdqdrdsdtdudvdwdxdydzdAdBdCdDdEdFdGdHdIdJdKdLdMdNdOdPdQdRdSdTdUdVdWdXdYdZd1d2d3d4d5d6d7d8d9d0d!d#d$d%d&d(d)d*d+d-d:d;d/d=d>d?d@d[d]d^d_d,d.d{d|d}d~d`daebecedeeefegeheiejekelemeneoepe","2qereseteuevewexeyezeAeBeCeDeEeFeGeHeIeJeKeLeMeNeOePeQeReSeTeUeVeWeXeYeZe1e2e3e4e5e6e7e8e9e0e!e#e$e%e&e(e)e*e+e-e:e;e/e=e>e?e@e[e]e^e_e,e.e{e|e}e~e`eafbfcfdfefffgfhfifjfkflfmfnfofpfqfrfsftfufvfwfxfyfzfAfBfCfDfEfFfGfHfIfJfKfLfMfNfOfPfQfRfSfTfUfVfWfXf"],"floats":"VQ%CA5Uv~@yi=W>Ra*~NGBfw#H@yu272x4Hdv?_vrbi)6%fkQ+?R0IQ&7vi+j9x+]G|2YkLd+rR1:hg![&Xk2nIS&Yi;:pLP0fGE#Ma(f*OdVC?T=3T47%Qj2UJTSjj;&F*?fZJJiJB]8@Vd{v]/Nw(^5/4l$tNWI%k;(iE!kvt[~}?H3`)dYKR1Eq8C0%3lN{|X56T&4zo_R8MCy*=2n|[dO5UvVJ/iK{`Y|W]8ltb+Ujj%w31*0ELv0[Ai`e#Z1DfwsB52Q,}dsq^IG~>R:m-A*]EM=91*XHQyAU5k/f#Z@xi+:Q]2Y,}d_}AyBVGS6G)[}s[L~t5*W{]VF~4l9E#Z&rLPWc^&x}}dc14v-}[S+G)[Vj%,!u#*=g_=?RdlM[#ZIH*?QUp]cb~de-I07G_T|n-A?OJND{]*pb:*e6WiCT%Z0jE!|5PBym~djT^J[.|WhI)[,^BJCVb+^Pt%%>.i*C&Z}zo_*r72.r~dlr@x/Y~YP@7UxVP!{Up+lQMXw35l=J(Z10,3ZP);Lz~dCN!C#iW1j2U&2C6X>pO+nNo!V:kl4A*Z5~9:|5cIYM~d0#PQQnj5szpuWn&4JB3+Gb:*!F.lVI+Z$=>Fcp29iU~dsC:1Jw570K)[bzY-NP)+w/PZ~@yi;z:Z>NdSN6sBy8~dn0aUe_r!ZadO[J1ytsd-Jq$L$D1j;H;ZAkk*!9+2Z)~dZ,i+$=v$.jLHN91L`Er-f#Ox[@Jk5P/ZPa#*;VB]%^~d:~]P|(:(tWm;uX:KlbQ-hnc_oh]jCG>Zc7ZL[zTON}~d3gp[bC=*|CpuJ(o[{c5-dtF:0/ZmsN?Z/7#_>OV9[e`de{7Tx3H-b7U&)pIC^6&-2H=-Ge~mNw@Z[B@4(~G]lq`dr;X/hbM/0mLH:=r:N$}-^KCRXrRkj4[ZlAWJ3f)H_t`dZ)4P%hO=qedOqFv?C)e:1b2{f#]j4n]ZHtW?gI7O?v`dO>RK@JO>=Epu)&DLwFi:=eg6kp]kpM]Z#U@GedyV%x`d{WcDnWQ>xnLHod%_oQi:Ik}@%-tn00]Z>|Tv!kQJZP);+1de_{eD2I!%-WNk6~e43=MHK-4-dc`E|5cISyCe.lkGjxTLK)^k%7i6^%0UU9J8?K}Qcp29>LQe3ai7E!10(Blmy0m8-2Z&O`TvW,[0N6sB(o(egUXCHf-3;hUiGD$!2+|82vrW3kE@!9+2}5.e}GV3.8l%#jUjOp)$eg&U#k}J.a~{;VB]7DtfSU{wI.]@u$Ojz?C)GoUH9:~Ke7l?[zTO6fEf/_$L=`%,J|#m{kF+/A@[{MA{)7)Q>OV9bdSf&Sd49@0-|H:iHf[-}sx;y)3wRG3Q(~G]|n%f|$5G+1sUy&pmxa,/[t-U5QQQs8S+3f)HYx:f|Y80/-}{_4Ym&Y.=2y^[`Kn1:WR5gI7Of_=fO#d4rtB,|ESj/sP>N.L21*y.F8=!edyVGL[fsc3{9r!:)2~m#+Q>{X^[9[fLe0Uvmb%+JCV^[A0%oJl7%d:U2cP7zOD94J[f-VD-)0OibZP>yq-A{df>NFgV$K~drkcQqB!m5c*ZuY#.@&91S#K+^GRyfj-SgpU1s2pOxBiXiIR;/?)f:sY5S&jniZ,/oRm;mM[^H6(uiq~d.j?xd$|m;e&Z?gEwz2%E{f~*-L80m|_LOr{W2UVH;gz8EMtBIZOf]2gEm}Uk%9F+b?7U6y,(s)sVr`}dqs]{:pgl9@#Z0c!^jr53=:8*$B,WL*oy)*@Sd;xuL;ZJd;T9Auff#VW4=;:j5R)$gYU&~_:_,bV9V,}dpYqMjeglQf#ZTdS{):PRP61*Bs.>#K;zM9>RHHQHlS!=>932N2#e@CuM3Qs-*$^ieW56oc/Az:J@lZ-XeSOOZ0yeIr_=@gR$?E^lcTb1?=cOY|Tvm?*X*()2{}=dB)B+c>U7Xy`kr?OW/vnuB4^@i]mz3@t]IASdz_z*_CtY8M3k7.ISHP$[+Su-tt9CWo^2a0HdD~$%`FW:~]@iX2>REUm;FqdLL6`+Iq$LSN.l.H;Z6uQS.(z9R+~d9xZ%Btx%#M)[tGK)kTM-*k3FN-gnX4>Zj4/6x>aVjb`d>x&,(k>+;lLHY+0vvr#-|8}Zegbm(w@Zpcs8H93uas`dWp#v?L./vYm;VUeL~Hb:7)m09#Zj/n]Z=|7=-FaV9x`dM;K*1@P>xnLH3M%/5Pi:M|jGI&tn"},{"name":"2 b\u1ec7 \u1ed1p \u0111\u00e1 (th\u00f4ng h\u01a1i)","color":"#515156","opacity":1.0,"verts":"1kiakifklaklfmifmiamlamlfjhfjhgjlfjlgnhgnhfnlfnlgciacifclaclfdifdiadladlfbhfbhgblfblgehgehfelfelg","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbeijkkjlmnomopinjnmjoklpolkoiionpljpjmqrssrtuvwuwxvuqqurxwsxstswqqwvxtrxruyzAAzBCDECEFyDzDCzEABFEBAEyyEDFBzFzC","wires":["1klfklakiakifklf","1mlfmlamiamifmlf","1mifkifkiamiamif","1mlfklfklamlamlf","1mlamiakiaklamla","1mlfmifkifklfmlf","1jlgjlfjhfjhgjlg","1nlgnlfnhfnhgnlg","1nhgjhgjhfnhfnhg","1nlgjlgjlfnlfnlg","1nlfnhfjhfjlfnlf","1nlgnhgjhgjlgnlg","1clfclaciacifclf","1dlfdladiadifdlf","1difcifciadiadif","1dlfclfcladladlf","1dladiaciacladla","1dlfdifcifclfdlf","1blgblfbhfbhgblg","1elgelfehfehgelg","1ehgbhgbhfehfehg","1elgblgblfelfelg","1elfehfbhfblfelf","1elgehgbhgblgelg"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV"],"floats":"RaTu}9pcb0Uv1rExq]Tv4mE+j}cu~@yi6d,RcrLve0Uv6d,RYyLv~@yi?CFZ(|TvWU32^oseY5UvY5uL:)ru}9Uv"},{"name":"Tum - th\u00e2n","color":"#333838","opacity":1.0,"verts":"1fdafdcfeafecbdcbdabeabec","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbe","wires":["1fecfeafdafdcfec","1becbeabdabdcbec","1bdcfdcfdabdabdc","1becfecfeabeabec","1beabdafdafeabea","1becbdcfdcfecbec"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"RaTu}9pcb0Uv/-E5YXKv~@yi_NXYj~TvWU32"},{"name":"Tum - c\u1eeda \u0111i","color":"#666b6b","opacity":1.0,"verts":"1ecaecbedaedbfcbfcafdafdb","facets":"1abccbdefgeghfbafebdgchgdcgaagfhdbhbe","wires":["1edbedaecaecbedb","1fdbfdafcafcbfdb","1fcbecbecafcafcb","1fdbedbedafdafdb","1fdafcaecaedafda","1fdbfcbecbedbfdb"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"RaTu`/Dcd5UvIEBPa}eug0Uv{A-K~,Lv~@yi"},{"name":"Tum - m\u00e1i t\u00f4n xanh","color":"#197254","opacity":1.0,"verts":"1fdbfdcfebfecadcadbaebaec","facets":"1abccbdefgeghafbfebgcdhgdcgaagfhdbhbe","wires":["1fecfebfdbfdcfec","1aecaebadbadcaec","1adcfdcfdbadbadc","1aecfecfebaebaec","1aebadbfdbfebaeb","1aecadcfdcfecaec"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"*@BCa5Uv*V>R-Ceub0UvV}I*3CLv~@yiQ;>4j:Tv"},{"name":"Bo gi\u1ebfng tr\u1eddi","color":"#727272","opacity":1.0,"verts":"1gbagbfgdagdfjbajbfhefhcfieficfjdfjdaheahcaieaica","facets":"1abccbdaebefbdbghdgigbfibjifkjfkdhkhjlcdkldacmcnmmoaoeaopepleclnnlpfelflkiomimgoippijpjnnjhgmngnh","wires":["1gdfgdagbagbfgdf","1jbfgbfgbajbajbf","1jdfgdfgbfjbfjdf","1hcficfiefhefhcf","1jdfgdfgdajdajdf","1gdajdajbagbagda","1hcaicaieaheahca","1jdfjdajbajbfjdf","1iefieaheahefief","1ieaieficficaiea","1icaicfhcfhcaica","1hefheahcahcfhef"],"faceColors":[],"facesToFacets":["1ab","1cd","1efghijkl","1mn","1opqrstuv","1wx","1yz","1AB","1CD","1EF"],"floats":"RaTuV*oc!]TvRaTu*-Hck5UvRaTuROqdj~TvWU32H;Iee6UvrEi6B}Du}9Uv"},{"name":"Khung k\u00ednh gi\u1ebfng tr\u1eddi","color":"#8c9199","opacity":1.0,"verts":"1gaegafgbegbfSafSaeSbeSbfgcegcfgdegdfScfSceSdeSdfsafsaesdesdfGaeGafGdeGdftaetaftdetdfFafFaeFdeFdf","facets":"1cbdeghhgchcdcgaagfhdbhbeijkmnonmiimjkoiionpljpjmqrsqstrqatskksaasrtlbtbquvwwvxuevpwxwouuofpxvpveyzAAzBCDECEFDCyyCzFEAFABAEyyEDFBzFzC","wires":["1gbfgbegaegafgbf","1SbfSbeSaeSafSbf","1SafgafgaeSaeSaf","1SbfgbfgbeSbeSbf","1SbeSaegaegbeSbe","1SbfSafgafgbfSbf","1gdfgdegcegcfgdf","1SdfSdeSceScfSdf","1ScfgcfgceSceScf","1SdfgdfgdeSdeSdf","1SdeScegcegdeSde","1SdfScfgcfgdfSdf","1gdfgdegaegafgdf","1sdfsdesaesafsdf","1safgafgaesaesaf","1sdfgdfgdesdesdf","1sdesaeraeqaepaeoaenaemaelaekaejaeiaehaegaegdesde","1sdfsafrafqafpafoafnafmaflafkafjafiafhafgafgdfsdf","1GdfGdeGaeGafGdf","1SdfSdeSaeSafSdf","1SafGafGaeSaeSaf","1SdfGdfGdeSdeSdf","1SdeSaeRaeQaePaeOaeNaeMaeLaeKaeJaeIaeHaeGaeGdeSde","1SdfSafRafQafPafOafNafMafLafKafJafIafHafGafGdfSdf","1tdftdetaetaftdf","1FdfFdeFaeFafFdf","1FaftaftaeFaeFaf","1FdftdftdeFdeFdf","1FdeFaeEaeDaeCaeBaeAaezaeyaexaewaevaeuaetaetdeFde","1FdfFafEafDafCafBafAafzafyafxafwafvafuaftaftdfFdf"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178"],"floats":"/dmCqRKvb0Uv9743,RKv~@yiw>HPlaLvf0UvCFmT}WLv~@yiW1#5q~Tv6x);g=GeNmL+{juK0,ru~V3Jo8pX)|FTb;Gmz8(5MKNK1%FV$]Ge?s6+Y5uLruyuh0Uv]W]FJdMvHg/kdG&)2bUv*5Y9}}zfV=mT[@4{f=H2#:30ASgHla&%Cd@m-~()!N_CZ@P]X]Aff6UvY5uL/_Dui0UvPOv.XQMveIdm%HF[8Y432+VO>JjgYzTG..=*>qB;V;8/oM/.rWDRBGfnjrG[nSU6WU32"},{"name":"K\u00ednh gi\u1ebfng tr\u1eddi","color":"#9eccdb","opacity":0.45,"verts":"1eaceadebcebdwadwacwbcwbd","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbe","wires":["1ebdebceaceadebd","1wbdwbcwacwadwbd","1wadeadeacwacwad","1wbdebdebcwbcwbd","1wbcwacvacuactacsacracqacpacoacnacmaclackacjaciachacgacfaceacebcwbc","1wbdwadvaduadtadsadradqadpadoadnadmadladkadjadiadhadgadfadeadebdwbd"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"/dmC,RKv~@yiosLRAcLvf0UvCFmTudMv~@yi=]*/}dUvWU32:$bge6Uvchs!Q>Du|qL+1{H,PQMv1aan~QD[G*v@JyBB}Hjg^[hXO4/*fi,[P0!6WJ/.LnvMGF#mgrG[gw]3;AGV#LjgE4Uv"},{"name":"Ph\u00f2ng k\u00ednh sau - khung th\u00e9p","color":"#8c9199","opacity":1.0,"verts":"1fdcfddfHcfHdpddpdcpHcpHdfFcfFdfGcfGdpFdpFcpGcpGdgddgdcgGcgGdndcnddnGcnGdjdcjddjGcjGdkddkdckGckGdfIcfIdfecfedpIdpIcpecpedfhcfhdficfidphdphcpicpidflcfldfmcfmdpldplcpmcpmdfocfodfqcfqdpodpocpqcpqdfrbfEcfEbfrcgEcgrbgEbgrcnrbnEcnEbnrcpEcprbpEbprc","facets":"1cbdeghgcdhgdcfacgfedbhdeijkmnoinjnmjknikonmljplmqrsqstrqatskksaasrtlbtbquvwwvxuevpwxwouuofpxvpveyzAAzBCDECEFDCyyCzFEAFABAEyyEDFBzFzCGHIIHJKLMKMNGLHLKHMIJNMJILGIMLKJHNJKOPQQPRSTUSUVOTPTSPUQRVURQTOQUTSRPVRSWXYYXZ123134W2X21X3YZ43ZY2WY321ZX4Z156776890!9!#506096!78#!87057!0986#89$%&$(%)*+-*)*($*-(%+&)+%&+$$+*)%()(-:;/:=;>?@[?>?=:?[=;@/>@;/@::@?>;=>=[","wires":["1fHdfHcfdcfddfHd","1pHdpHcpdcpddpHd","1pddfddfdcpdcpda","1pHdfHdfHcpHcpHa","1pHcpdcfdcfHcpHc","1pHdpddfddfHdpHd","1fGdfGcfFcfFdfGd","1pGdpGcpFcpFdpGd","1pFdfFdfFcpFcpFa","1pGdfGdfGcpGcpGa","1pGcpFcfFcfGcpGc","1pGdpFdfFdfGdpGd","1fGdfGcfdcfddfGd","1gGdgGcgdcgddgGd","1gddfddfdcgdcgda","1gGdfGdfGcgGcgGa","1gGcgdcfdcfGcgGc","1gGdgddfddfGdgGd","1nGdnGcndcnddnGd","1pGdpGcpdcpddpGd","1pddnddndcpdcpda","1pGdnGdnGcpGcpGa","1pGcpdcndcnGcpGc","1pGdpddnddnGdpGd","1jGdjGcjdcjddjGd","1kGdkGckdckddkGd","1kddjddjdckdckda","1kGdjGdjGckGckGa","1kGckdcjdcjGckGc","1kGdkddjddjGdkGd","1fedfecfIcfIdfed","1pedpecpIcpIdped","1pIdfIdfIcpIcpIa","1pedfedfecpecpea","1pecpIcfIcfecpec","1pedpIdfIdfedped","1fidficfhcfhdfid","1pidpicphcphdpid","1phdfhdfhcphcpha","1pidfidficpicpia","1picphcfhcficpic","1pidphdfhdfidpid","1fmdfmcflcfldfmd","1pmdpmcplcpldpmd","1pldfldflcplcpla","1pmdfmdfmcpmcpma","1pmcplcflcfmcpmc","1pmdpldfldfmdpmd","1fqdfqcfocfodfqd","1pqdpqcpocpodpqd","1podfodfocpocpoa","1pqdfqdfqcpqcpqa","1pqcpocfocfqcpqc","1pqdpodfodfqdpqd","1fEcfEbfDbfCbfBbfAbfzbfybfxbfwbfvbfubftbfsbfrbfrcfEc","1gEcgEbgDbgCbgBbgAbgzbgybgxbgwbgvbgubgtbgsbgrbgrcgEc","1grcfrcfrbgrbgrc","1gEcfEcfEbgEbgEc","1gEbgrbfrbfEbgEb","1gEcgrcfrcfEcgEc","1nEcnEbnDbnCbnBbnAbnzbnybnxbnwbnvbnubntbnsbnrbnrcnEc","1pEcpEbpDbpCbpBbpAbpzbpybpxbpwbpvbpubptbpsbprbprcpEc","1prcnrcnrbprbprc","1pEcnEcnEbpEbpEc","1pEbprbnrbnEbpEb","1pEcprcnrcnEcpEc"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-","1:;","1/=","1>?","1@[","1]^","1_,","1.{","1|}","1~`","2abbb","2cbdb","2ebfb","2gbhb","2ibjb","2kblb","2mbnb","2obpb","2qbrb","2sbtb","2ubvb","2wbxb","2ybzb","2AbBb","2CbDb","2EbFb","2GbHb","2IbJb","2KbLb","2MbNb","2ObPb"],"floats":"W%;o]O|t~@yiyy{r7fKvk]TvRaTu0?vc}4Uvbep0pzfuc0Uve8dx5)Kv~@yiaf.LE,TvRaTuqBrdE5Uv2v,V?Dmue0Uv4mUvRrLv~@yiE@0Xu|TvRaTumq=dL5Uv8+f_Gzou?9BLV5yUhyLvx0UiU{^XmpFDWXI]nW=dua/=F/6{ar+ApZ!.)DCU1p/R~@yis^&12}TvRaTu>P#eu!Mv}9Uv"},{"name":"Ph\u00f2ng k\u00ednh sau - m\u00e1i k\u00ednh","color":"#9eccdb","opacity":0.45,"verts":"1caacabceacebdabdaadeadeb","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbe","wires":["1cebceacaacabceb","1debdeadaadabdeb","1dabcabcaadaadab","1debcebceadeadeb","1deadaacaaceadea","1debdabcabcebdeb"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"RaTuPyocZLKv~@yiVwaW2}TvRaTu"},{"name":"Ph\u00f2ng k\u00ednh sau - b\u1ed3n c\u00e2y h\u00f4ng","color":"#727272","opacity":1.0,"verts":"1ceacebcfacfbdebdeadfadfb","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbe","wires":["1cfbcfaceacebcfb","1dfbdfadeadebdfb","1debcebceadeadeb","1dfbcfbcfadfadfb","1dfadeaceacfadfa","1dfbdebcebcfbdfb"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"OrVp&4Uv(5Nvnvdue0Uv4mUvYyLv~@yiF|g1j:Tv"},{"name":"Ph\u00f2ng k\u00ednh tr\u01b0\u1edbc - khung th\u00e9p","color":"#8c9199","opacity":1.0,"verts":"1fdcfddfHcfHdkddkdckHckHdfFcfFdfGcfGdkFdkFckGckGdgddgdcgGcgGdjdcjddjGcjGdhdchddhGchGdiddidciGciGdfIcfIdfecfedkIdkIckeckedflcfldfmcfmdkldklckmckmdfncfndfocfodkndknckockodfpcfpdfqcfqdkpdkpckqckqdfrbfEcfEbfrcgEcgrbgEbgrcjrbjEcjEbjrckEckrbkEbkrc","facets":"1cbdeghgcdhgdcfacgfedbhdeijkmnoinjnmjknikonmljplmqrsqstrqatskksaasrtlbtbquvwwvxuevpwxwouuofpxvpveyzAAzBCDECEFDCyyCzFEAFABAEyyEDFBzFzCGHIIHJKLMKMNGLHLKHMIJNMJILGIMLKJHNJKOPQQPRSTUSUVOTPTSPUQRVURQTOQUTSRPVRSWXYYXZ123134W2X21X3YZ43ZY2WY321ZX4Z156776890!9!#506096!78#!87057!0986#89$%&$(%)*+-*)*($*-(%+&)+%&+$$+*)%()(-:;/:=;>?@[?>?=:?[=;@/>@;/@::@?>;=>=[","wires":["1fHdfHcfdcfddfHd","1kHdkHckdckddkHd","1kddfddfdckdckda","1kHdfHdfHckHckHa","1kHckdcfdcfHckHc","1kHdkddfddfHdkHd","1fGdfGcfFcfFdfGd","1kGdkGckFckFdkGd","1kFdfFdfFckFckFa","1kGdfGdfGckGckGa","1kGckFcfFcfGckGc","1kGdkFdfFdfGdkGd","1fGdfGcfdcfddfGd","1gGdgGcgdcgddgGd","1gddfddfdcgdcgda","1gGdfGdfGcgGcgGa","1gGcgdcfdcfGcgGc","1gGdgddfddfGdgGd","1jGdjGcjdcjddjGd","1kGdkGckdckddkGd","1kddjddjdckdckda","1kGdjGdjGckGckGa","1kGckdcjdcjGckGc","1kGdkddjddjGdkGd","1hGdhGchdchddhGd","1iGdiGcidciddiGd","1iddhddhdcidcida","1iGdhGdhGciGciGa","1iGcidchdchGciGc","1iGdiddhddhGdiGd","1fedfecfIcfIdfed","1kedkeckIckIdked","1kIdfIdfIckIckIa","1kedfedfeckeckea","1keckIcfIcfeckec","1kedkIdfIdfedked","1fmdfmcflcfldfmd","1kmdkmcklckldkmd","1kldfldflcklckla","1kmdfmdfmckmckma","1kmcklcflcfmckmc","1kmdkldfldfmdkmd","1fodfocfncfndfod","1kodkocknckndkod","1kndfndfncknckna","1kodfodfockockoa","1kockncfncfockoc","1kodkndfndfodkod","1fqdfqcfpcfpdfqd","1kqdkqckpckpdkqd","1kpdfpdfpckpckpa","1kqdfqdfqckqckqa","1kqckpcfpcfqckqc","1kqdkpdfpdfqdkqd","1fEcfEbfDbfCbfBbfAbfzbfybfxbfwbfvbfubftbfsbfrbfrcfEc","1gEcgEbgDbgCbgBbgAbgzbgybgxbgwbgvbgubgtbgsbgrbgrcgEc","1grcfrcfrbgrbgrc","1gEcfEcfEbgEbgEc","1gEbgrbfrbfEbgEb","1gEcgrcfrcfEcgEc","1jEcjEbjDbjCbjBbjAbjzbjybjxbjwbjvbjubjtbjsbjrbjrcjEc","1kEckEbkDbkCbkBbkAbkzbkybkxbkwbkvbkubktbksbkrbkrckEc","1krcjrcjrbkrbkrc","1kEcjEcjEbkEbkEc","1kEbkrbjrbjEbkEb","1kEckrcjrcjEckEc"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-","1:;","1/=","1>?","1@[","1]^","1_,","1.{","1|}","1~`","2abbb","2cbdb","2ebfb","2gbhb","2ibjb","2kblb","2mbnb","2obpb","2qbrb","2sbtb","2ubvb","2wbxb","2ybzb","2AbBb","2CbDb","2EbFb","2GbHb","2IbJb","2KbLb","2MbNb","2ObPb"],"floats":"W%;o]O|t~@yiyy{r7fKvk]TvRaTuPgucb0Uv1.&FV]Tvd{Z,kYdu~@yiD#PE`4UvBGR/%ZKv~@yimc[IE,TvRaTuqBrdE5Uvu{+(`Dnue0UvosLR!xLv~@yi*D?Xw|Tv5N.HOQ=dQm53G+j{-zou8k9yRvCU]xsLaJima|^X=`?M2}O]oW=dB5m)M_6{f@x2e0UvM4m,PPLv~@yibep0!-GuE4Uv"},{"name":"Ph\u00f2ng k\u00ednh tr\u01b0\u1edbc - m\u00e1i k\u00ednh","color":"#9eccdb","opacity":0.45,"verts":"1caacabceacebdabdaadeadeb","facets":"1abccbdefgeghfeaaebhgchcdacfcgfdbehde","wires":["1cebceacaacabceb","1debdeadaadabdeb","1dabcabcaadaadab","1debcebceadeadeb","1deadaacaaceadea","1debdabcabcebdeb"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"RaTuPyoc4KKvRaTu,hFcf0Uv4mUvguJv"},{"name":"Ph\u00f2ng k\u00ednh tr\u01b0\u1edbc - b\u1ed3n c\u00e2y h\u00f4ng","color":"#727272","opacity":1.0,"verts":"1ceacebcfacfbdebdeadfadfb","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbe","wires":["1cfbcfaceacebcfb","1dfbdfadeadebdfb","1debcebceadeadeb","1dfbcfbcfadfadfb","1dfadeaceacfadfa","1dfbdebcebcfbdfb"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl"],"floats":"OrVp&4Uv(5Nv(idu~@yicnSEM5Uv(5Nv7Npu}9Uv"},{"name":"B\u1ea3n m\u00e3 ch\u00e2n c\u1ed9t 220x220x12","color":"#515156","opacity":1.0,"verts":"1oiaohaoieohephapiapiepheoraoqaoreoqepqapraprepqeuiauhauieuhevhaviavievheurauqaureuqevqavravrevqeukaubaukeubevbavkavkevbeckacbackecbedbadkadkedbeclacjaclecjedjadladledjecnacmacnecmedmadnadnedmecracqacrecqedqadradredqefkafbafkefbegbagkagkegbeflafjaflefjegjaglaglegjefnafmafnefmegmagnagnegmefrafqafrefqegqagragregqe","facets":"2 a b c b d c e f g h e g b e d e h d f a c g f c a f b b f e g c d g d h i j k j l k m n o p m o j m l m p l n i k o n k i n j j n m o k l o l p q r s r t s u v w x u w r u t u x t v q s w v s q v r r v u w s t w t x y z A z B A C D E F C E z C B C F B D y A E D A y D z z D C E A B E B F G H I H J I K L M N K M H K J K N J L G I M L I G L H H L K M I J M J N O P Q P R Q S T U V S U P S R S V R T O Q U T Q O T P P T S U Q R U R V W X Y X Z Y 1 2 3 4 1 3 X 1 Z 1 4 Z 2 W Y 3 2 Y W 2 X X 2 1 3 Y Z 3 Z 4 5 6 7 6 8 7 9 0 ! # 9 ! 6 9 8 9 # 8 0 5 7 ! 0 7 5 0 6 6 0 9 ! 7 8 ! 8 # $ % & % ( & ) * + - ) + % ) ( ) - ( * $ & + * & $ * % % * ) + & ( + ( - : ; / ; = / > ? @ [ > @ ; > = > [ = ? : / @ ? / : ? ; ; ? > @ / = @ = [ ] ^ _ ^ , _ . { | } . | ^ . , . } , { ] _ | { _ ] { ^ ^ { . | _ , | , } ~ `ab `bbabcbdbebfbcbeb `cbbbcbfbbbdb ~abebdbab ~db ` `dbcbebabbbebbbfbgbhbibhbjbibkblbmbnbkbmbhbkbjbkbnbjblbgbibmblbibgblbhbhblbkbmbibjbmbjbnb","wires":["1oieoiaohaoheoie","1piepiaphaphepie","1pheoheohaphaphe","1pieoieoiapiapie","1piaphaohaoiapia","1piepheoheoiepie","1oreoraoqaoqeore","1preprapqapqepre","1pqeoqeoqapqapqe","1preoreoraprapre","1prapqaoqaorapra","1prepqeoqeorepre","1siesiashashesie","1tietiathathetie","1thesheshathathe","1tiesiesiatiatie","1tiathashasiatia","1tietheshesietie","1sresrasqasqesre","1tretratqatqetre","1tqesqesqatqatqe","1tresresratratre","1tratqasqasratra","1tretqesqesretre","1skeskasbasbeske","1tketkatbatbetke","1tbesbesbatbatbe","1tkeskeskatkatke","1tkatbasbaskatka","1tketbesbesketke","1ckeckacbacbecke","1dkedkadbadbedke","1dbecbecbadbadbe","1dkeckeckadkadke","1dkadbacbackadka","1dkedbecbeckedke","1cleclacjacjecle","1dledladjadjedle","1djecjecjadjadje","1dleclecladladle","1dladjacjacladla","1dledjecjecledle","1cnecnacmacmecne","1dnednadmadmedne","1dmecmecmadmadme","1dnecnecnadnadne","1dnadmacmacnadna","1dnedmecmecnedne","1crecracqacqecre","1dredradqadqedre","1dqecqecqadqadqe","1drecrecradradre","1dradqacqacradra","1dredqecqecredre","1fkefkafbafbefke","1gkegkagbagbegke","1gbefbefbagbagbe","1gkefkefkagkagke","1gkagbafbafkagka","1gkegbefbefkegke","1fleflafjafjefle","1gleglagjagjegle","1gjefjefjagjagje","1glefleflaglagle","1glagjafjaflagla","1glegjefjeflegle","1fnefnafmafmefne","1gnegnagmagmegne","1gmefmefmagmagme","1gnefnefnagnagne","1gnagmafmafnagna","1gnegmefmefnegne","1frefrafqafqefre","1gregragqagqegre","1gqefqefqagqagqe","1grefrefragragre","1gragqafqafragra","1gregqefqefregre"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-","1:;","1/=","1>?","1@[","1]^","1_,","1.{","1|}","1~`","2abbb","2cbdb","2ebfb","2gbhb","2ibjb","2kblb","2mbnb","2obpb","2qbrb","2sbtb","2ubvb","2wbxb","2ybzb","2AbBb","2CbDb","2EbFb","2GbHb","2IbJb","2KbLb","2MbNb","2ObPb","2QbRb","2SbTb","2UbVb","2WbXb","2YbZb","21b2b","23b4b","25b6b","27b8b","29b0b","2!b#b","2$b%b"],"floats":"RaTuPyocdKKvRaTuJZtcb0Uv^:&HH9Ecb0UvjpJ1>]TvRaTu@kPcj5Uv);Y46chul5Uvq5:)e^huc0Uv}_/>vvLv~@yiovvY8|TvRaTu[}cel6Uve/001HD;0.OS(Z>L:W=R=4dk"},{"name":"C\u1ed9t h\u1ed9p 40x80","color":"#8c9199","opacity":1.0,"verts":"1ohdohjoidoijphjphdpidpijoqdoqjordorjpqjpqdprdprjuhduhjuiduijvhjvhdvidvijuqduqjurdurjvqjvqdvrdvrjuaduajueduejvajvadvedvejbadbajbedbejcajcadcedcejbkdbkjbldbljckjckdcldcljbmdbmjbndbnjcmjcmdcndcnjbqdbqjbrdbrjcqjcqdcrdcrjfadfajfedfejgajgadgedgejfkdfkjfldfljgkjgkdgldgljfmdfmjfndfnjgmjgmdgndgnjfqdfqjfrdfrjgqjgqdgrdgrj","facets":"2 a b c c b d e f g e g h f e a a e b h g c h c d c g a a g f h d b h b e i j k k j l m n o m o p n m i i m j p o k p k l k o i i o n p l j p j m q r s s r t u v w u w x v u q q u r x w s x s t s w q q w v x t r x r u y z A A z B C D E C E F D C y y C z F E A F A B A E y y E D F B z F z C G H I I H J K L M K M N L K G G K H N M I N I J I M G G M L N J H N H K O P Q Q P R S T U S U V T S O O S P V U Q V Q R Q U O O U T V R P V P S W X Y Y X Z 1 2 3 1 3 4 2 1 W W 1 X 4 3 Y 4 Y Z Y 3 W W 3 2 4 Z X 4 X 1 5 6 7 7 6 8 9 0 ! 9 ! # 0 9 5 5 9 6 # ! 7 # 7 8 7 ! 5 5 ! 0 # 8 6 # 6 9 $ % & & % ( ) * + ) + - * ) $ $ ) % - + & - & ( & + $ $ + * - ( % - % ) : ; / / ; = > ? @ > @ [ ? > : : > ; [ @ / [ / = / @ : : @ ? [ = ; [ ; > ] ^ _ _ ^ , . { | . | } { . ] ] . ^ } | _ } _ , _ | ] ] | { } , ^ } ^ . ~ `abab `bbcbdbebcbebfbdbcb ~ ~cb `fbebabfbabbbabeb ~ ~ebdbfbbb `fb `cbgbhbibibhbjbkblbmbkbmbnblbkbgbgbkbhbnbmbibnbibjbibmbgbgbmblbnbjbhbnbhbkb","wires":["1oijoidohdohjoij","1pijpidphdphjpij","1phjohjohdphdphj","1pijoijoidpidpij","1pidphdohdoidpid","1pijphjohjoijpij","1orjordoqdoqjorj","1prjprdpqdpqjprj","1pqjoqjoqdpqdpqj","1prjorjordprdprj","1prdpqdoqdordprd","1prjpqjoqjorjprj","1sijsidshdshjsij","1tijtidthdthjtij","1thjshjshdthdthj","1tijsijsidtidtij","1tidthdshdsidtid","1tijthjshjsijtij","1srjsrdsqdsqjsrj","1trjtrdtqdtqjtrj","1tqjsqjsqdtqdtqj","1trjsrjsrdtrdtrj","1trdtqdsqdsrdtrd","1trjtqjsqjsrjtrj","1sejsedsadsajsej","1tejtedtadtajtej","1tajsajsadtadtaj","1tejsejsedtedtej","1tedtadsadsedted","1tejtajsajsejtej","1bejbedbadbajbej","1cejcedcadcajcej","1cajbajbadcadcaj","1cejbejbedcedcej","1cedcadbadbedced","1cejcajbajbejcej","1bljbldbkdbkjblj","1cljcldckdckjclj","1ckjbkjbkdckdckj","1cljbljbldcldclj","1cldckdbkdbldcld","1cljckjbkjbljclj","1bnjbndbmdbmjbnj","1cnjcndcmdcmjcnj","1cmjbmjbmdcmdcmj","1cnjbnjbndcndcnj","1cndcmdbmdbndcnd","1cnjcmjbmjbnjcnj","1brjbrdbqdbqjbrj","1crjcrdcqdcqjcrj","1cqjbqjbqdcqdcqj","1crjbrjbrdcrdcrj","1crdcqdbqdbrdcrd","1crjcqjbqjbrjcrj","1fejfedfadfajfej","1gejgedgadgajgej","1gajfajfadgadgaj","1gejfejfedgedgej","1gedgadfadfedged","1gejgajfajfejgej","1fljfldfkdfkjflj","1gljgldgkdgkjglj","1gkjfkjfkdgkdgkj","1gljfljfldgldglj","1gldgkdfkdfldgld","1gljgkjfkjfljglj","1fnjfndfmdfmjfnj","1gnjgndgmdgmjgnj","1gmjfmjfmdgmdgmj","1gnjfnjfndgndgnj","1gndgmdfmdfndgnd","1gnjgmjfmjfnjgnj","1frjfrdfqdfqjfrj","1grjgrdgqdgqjgrj","1gqjfqjfqdgqdgqj","1grjfrjfrdgrdgrj","1grdgqdfqdfrdgrd","1grjgqjfqjfrjgrj"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-","1:;","1/=","1>?","1@[","1]^","1_,","1.{","1|}","1~`","2abbb","2cbdb","2ebfb","2gbhb","2ibjb","2kblb","2mbnb","2obpb","2qbrb","2sbtb","2ubvb","2wbxb","2ybzb","2AbBb","2CbDb","2EbFb","2GbHb","2IbJb","2KbLb","2MbNb","2ObPb","2QbRb","2SbTb","2UbVb","2WbXb","2YbZb","21b2b","23b4b","25b6b","27b8b","29b0b","2!b#b","2$b%b"],"floats":"/dmCnKKvRaTuwMtcb0Uv^:&H^@Cc&]TvIEBPo{du~@yi-nCFc^TvRaTuudOck5UvX_.W:,guc0UvDT0)q:Kv~@yi|)VXv|TvRaTuB6~dQ5Uv(5Nvi+Fu0.OS+qXWf=37=4dk(_q,x{ux"},{"name":"D\u1ea7m gi\u1eb1ng c\u1ed9t 40x80 (th\u1ea5p h\u01a1n d\u1ea7m ch\u00ednh 200)","color":"#8c9199","opacity":1.0,"verts":"1umjumkuyjuykwmkwmjwyjwykNejNekNmjNmkOekOejOmjOmkbejbekbpjbpkdekdejdpjdpkbsjbskbyjbykdskdsjdyjdykgejgekgpjgpkiekiejipjipkgsjgskgyjgykiskisjiyjiykPajPakPfjPfkcakcajcfjcfkhakhajhfjhfkvljvlkvnjvnkPlkPljPnjPnkcojcokcqjcqkhokhojhqjhqkcrjcrkctjctkhrkhrjhtjhtkvxjvxkvzjvzkPxkPxjPzjPzkcxkcxjczjczkhxkhxjhzjhzk","facets":"2 a b c c b d e f g e g h f e a a e b h g c h c d a c f c g f d b e h d e i j k k j l m n o m o p n m i i m j p o k p k l k o i i o n p l j p j m q r s s r t u v w u w x v u q q u r x w s x s t s w q q w v x t r x r u y z A A z B C D E C E F D C y y C z F E A F A B y A D A E D B z C F B C G H I I H J K L M K M N L K G G K H N M I N I J I M G G M L N J H N H K O P Q Q P R S T U S U V T S O O S P V U Q V Q R O Q T Q U T R P S V R S W X Y Y X Z W 1 X 4 Y Z Y 3 W 4 Z X 5 6 7 5 7 8 6 5 2 8 7 3 2 7 6 8 1 5 9 0 ! ! 0 # $ % & $ & ( 9 % 0 % $ 0 & ! # ( & # ! & 9 9 & % ( # 0 ( 0 $ ) * + + * - : ; / : / = ; : ) ) : * = / + = + - + / ) ) / ; = - * = * : > ? @ @ ? [ ] ^ _ ] _ , ^ ] > > ] ? , _ @ , @ [ @ _ > > _ ^ , [ ? , ? ] . { | | { } . ` {ab | } |ab .bb } {gbhbibgbibjbhbgbdbjbibebdbibhbjbcbgb","wires":["1uykuyjumjumkuyk","1wykwyjwmjwmkwyk","1wmkumkumjwmjwmk","1wykuykuyjwyjwyk","1wyjwmjumjuyjwyj","1wykwmkumkuykwyk","1AmkAmjAejAekAmk","1MmkMmjMejMekMmk","1MekAekAejMejMek","1MmkAmkAmjMmjMmk","1MmjMejLejKejJejIejHejGejFejEejDejCejBejAejAmjMmj","1MmkMekLekKekJekIekHekGekFekEekDekCekBekAekAmkMmk","1bpkbpjbejbekbpk","1dpkdpjdejdekdpk","1dekbekbejdejdek","1dpkbpkbpjdpjdpk","1dpjdejbejbpjdpj","1dpkdekbekbpkdpk","1bykbyjbsjbskbyk","1dykdyjdsjdskdyk","1dskbskbsjdsjdsk","1dykbykbyjdyjdyk","1dyjdsjbsjbyjdyj","1dykdskbskbykdyk","1gpkgpjgejgekgpk","1ipkipjiejiekipk","1iekgekgejiejiek","1ipkgpkgpjipjipk","1ipjiejgejgpjipj","1ipkiekgekgpkipk","1gykgyjgsjgskgyk","1iykiyjisjiskiyk","1iskgskgsjisjisk","1iykgykgyjiyjiyk","1iyjisjgsjgyjiyj","1iykiskgskgykiyk","1BfkBfjBajBakBfk","1cfkcfjcajcakcfk","1cakBakBajcajcak","1cfkBfkBfjcfjcfk","1cfjcajBajBfjcfj","1cfkcakBakBfkcfk","1cfkcfjcajcakcfk","1hfkhfjhajhakhfk","1hakcakcajhajhak","1hfkcfkcfjhfjhfk","1hfjhajcajcfjhfj","1hfkhakcakcfkhfk","1vnkvnjvljvlkvnk","1BnkBnjBljBlkBnk","1BlkvlkvljBljBlk","1BnkvnkvnjBnjBnk","1BnjBljvljvnjBnj","1BnkBlkvlkvnkBnk","1cqkcqjcojcokcqk","1hqkhqjhojhokhqk","1hokcokcojhojhok","1hqkcqkcqjhqjhqk","1hqjhojcojcqjhqj","1hqkhokcokcqkhqk","1ctkctjcrjcrkctk","1htkhtjhrjhrkhtk","1hrkcrkcrjhrjhrk","1htkctkctjhtjhtk","1htjhrjcrjctjhtj","1htkhrkcrkctkhtk","1vzkvzjvxjvxkvzk","1BzkBzjBxjBxkBzk","1BxkvxkvxjBxjBxk","1BzkvzkvzjBzjBzk","1BzjBxjvxjvzjBzj","1BzkBxkvxkvzkBzk","1BzkBzjBxjBxkBzk","1czkczjcxjcxkczk","1cxkBxkBxjcxjcxk","1czkBzkBzjczjczk","1czjcxjBxjBzjczj","1czkcxkBxkBzkczk","1czkczjcxjcxkczk","1hzkhzjhxjhxkhzk","1hxkcxkcxjhxjhxk","1hzkczkczjhzjhzk","1hzjhxjcxjczjhzj","1hzkhxkcxkczkhzk"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-","1:;","1/=","1>?","1@[","1]^","1_,","1/=","1|}","1~`","2abbb","2cbdb","2ebfb","2gbhb","2ibjb","2kblb","2mbnb","2obpb","2qbrb","2sbtb","2ubvb","2wbxb","2ybzb","2AbBb","2CbDb","2EbFb","2GbHb","2IbJb","2KbLb","2MbNb","2ObPb","2QbRb","2SbTb","2UbVb","2WbXb","2YbZb","21b2b","2SbTb","25b6b","27b8b","29b0b","2!b#b","2$b%b","25b6b","2)b*b","2+b-b","2:b;b","2/b=b","2>b?b"],"floats":"/dmCpKKvRaTujztcb0Uvhy~DH]Tv~@yi&JpEJQKvRaTu8|Ecb0Uv}>_Z/]TvRaTuf}Jcb5UvIEBPqMeub0UvuM:$1!Kv~@yi{;bKE_Tv^:&HC*{cp5UvseITiviue0UvsVJQxxLv~@yic,)X-|TvRaTulq`dQ5Uv(5Nv>;Fu0.OSNC~S+=37c9dk&k}_*PHysg:;YWIgGEGC.$e^elD;-K@x!|`Tk>;Q]J4j~z`_,s)EB2wBPYIgL>P0;_f4LLP2uEOSNC~Sil:R"},{"name":"D\u1ea7m \u0111\u1ee1 c\u1ed9t h\u1ed9p 100x150 (khung m\u00e1i k\u00ednh tr\u01b0\u1edbc)","color":"#8c9199","opacity":1.0,"verts":"1edbeddeibeidfddfdbfibfidegcegbehcehbfgbfgcfhcfhb","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbeijkkjlmnomopnmiimjpokpklkoiionpljpjm","wires":["1eideibedbeddeid","1fidfibfdbfddfid","1fddeddedbfdbfda","1fideideibfibfia","1fibfdbedbeibfib","1fidfddeddeidfid","1ehbehcegcegbehb","1fhbfhcfgcfgbfhb","1fgbegbegcfgcfgb","1fhbehbehcfhcfhb","1fhcfgcegcehcfhc","1fhbfgbegbehbfhb"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx"],"floats":"W%;oNb|t`9UviP?(7fKv&]TvpN0IB{du~@yiF|g1b}TvRaTu^oseE4Uv"},{"name":"D\u1ea7m ch\u00ednh h\u1ed9p 40x80","color":"#8c9199","opacity":1.0,"verts":"1DjlDjyDklDkyMjyMjlMklMkyDIlDIyEjyEjlEIlEIyFjlFjyFIlFIyGjyGjlGIlGIyNalNayNIlNIyOayOalOIlOIyDHlDHyiHyiHliIliIyMalMayMflMfyiayialiflifyMzlMzyMAlMAyizyizliAliAybalbaybAlbAycaycalcAlcAydaldaydAldAyeayealeAleAygalgaygAlgAyhayhalhAlhAyMBlMByMClMCyiByiBliCliCybBlbBybIlbIycBycBlcIlcIydBldBydIldIyeByeBleIleIygBlgBygIlgIyhByhBlhIlhIy","facets":"2 c b d e f g e g h f e a h g c h c d c g a a g f h d b h b e k l m k m n l k a n m i i m a a m l n j b n b k o p q q p r s t u s u v t s o o s p v u q v q r q u o o u t v r p v p s w x y y x z A B C A C D B A w w A x D C y D y z y C w w C B D z x D x A E F i G H I G I J H G E E G F J I i i H E i I H G j F J j G K L M M L N O P Q O Q R P O K K O L R Q M R M N M Q K K Q P R N L R L O S T U U T V W X Y W Y Z X W S S W T Z Y U Z U V U Y S S Y X Z V T Z T W 1 2 3 3 2 4 5 6 7 5 7 8 6 5 1 1 5 2 8 7 3 8 3 4 3 7 1 1 7 6 8 4 2 8 2 5 9 0 ! ! 0 # $ % & $ & ( % $ 9 9 $ 0 ( & ! ( ! # ! & 9 9 & % ( # 0 ( 0 $ ) * + + * - : ; / : / = ; : ) ) : * = / + = + - + / ) ) / ; = - * = * : > ? @ @ ? [ ] ^ _ ] _ , ^ ] > > ] ? , _ @ , @ [ @ _ > > _ ^ , [ ? , ? ] . { | | { } ~ `ab ~abbb ` ~ . . ~ {bbab |bb | } . | ` |ab ` } { ~bb } ~cbdbebebdbfbgbhbibgbibjbhbgbcbcbgbdbjbibebjbebfbcbebhbebibhbfbdbgbjbfbgbkblbmbmblbnbobpbqbobqbrbpbobkbkboblbrbqbmbrbmbnbkbmbpbmbqbpbnblbobrbnbob","wires":["1DkyDklDjlDjyDky","1KkyKklKjlKjyKky","1KjyDjyDjlKjlKjy","1KkyDkyDklKklKky","1KklKjlDjlDklKkl","1KkyKjyDjyDkyKky","1DIyDIlDjlDjyDIy","1EIyEIlEjlEjyEIy","1EjyDjyDjlEjlEjy","1EIyDIyDIlEIlEIy","1EIlEjlDjlDIlEIl","1EIyEjyDjyDIyEIy","1FIyFIlFjlFjyFIy","1GIyGIlGjlGjyGIy","1GjyFjyFjlGjlGjy","1GIyFIyFIlGIlGIy","1GIlGjlFjlFIlGIl","1GIyGjyFjyFIyGIy","1JIyJIlJalJayJIy","1LIyLIlLalLayLIy","1LayJayJalLalLay","1LIyJIyJIlLIlLIy","1LIlLalJalJIlLIl","1LIyLayJayJIyLIy","1DIyDIlDHlDHyDIy","1iIyiIliHliHyiIy","1iHyDHyDHxDHwDHvDHuDHtDHsDHrDHqDHpDHoDHnDHmDHliHliHy","1iIyDIyDIxDIwDIvDIuDItDIsDIrDIqDIpDIoDInDImDIliIliIy","1iIliHlDHlDIliIl","1iIyiHyDHyDIyiIy","1KfyKflKalKayKfy","1ifyiflialiayify","1iayKayKalialiay","1ifyKfyKfliflify","1iflialKalKflifl","1ifyiayKayKfyify","1KAyKAlKzlKzyKAy","1iAyiAlizlizyiAy","1izyKzyKzlizlizy","1iAyKAyKAliAliAy","1iAlizlKzlKAliAl","1iAyizyKzyKAyiAy","1bAybAlbalbaybAy","1cAycAlcalcaycAy","1caybaybalcalcay","1cAybAybAlcAlcAy","1cAlcalbalbAlcAl","1cAycaybaybAycAy","1dAydAldaldaydAy","1eAyeAlealeayeAy","1eaydaydalealeay","1eAydAydAleAleAy","1eAlealdaldAleAl","1eAyeaydaydAyeAy","1gAygAlgalgaygAy","1hAyhAlhalhayhAy","1haygaygalhalhay","1hAygAygAlhAlhAy","1hAlhalgalgAlhAl","1hAyhaygaygAyhAy","1KCyKClKBlKByKCy","1iCyiCliBliByiCy","1iByKByKBliBliBy","1iCyKCyKCliCliCy","1iCliBlKBlKCliCl","1iCyiByKByKCyiCy","1bIybIlbBlbBybIy","1cIycIlcBlcBycIy","1cBybBybBlcBlcBy","1cIybIybIlcIlcIy","1cIlcBlbBlbIlcIl","1cIycBybBybIycIy","1dIydIldBldBydIy","1eIyeIleBleByeIy","1eBydBydBleBleBy","1eIydIydIleIleIy","1eIleBldBldIleIl","1eIyeBydBydIyeIy","1gIygIlgBlgBygIy","1hIyhIlhBlhByhIy","1hBygBygBlhBlhBy","1hIygIygIlhIlhIy","1hIlhBlgBlgIlhIl","1hIyhBygBygIyhIy"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-","1:;","1/=","1>?","1@[","1]^","1_,","1.{","1|}","1~`","2abbb","2cbdb","2ebfb","2gbhb","2ibjb","2kblb","2mbnb","2obpb","2qbrb","2sbtb","2ubvb","2wbxb","2ybzb","2AbBb","2CbDb","2EbFb","2GbHb","2IbJb","2KbLb","2MbNb","2ObPb","2QbRb","2SbTb","2UbVb","2WbXb","2YbZb","21b2b","23b4b","25b6b","27b8b","29b0b","2!b#b","2$b%b","2&b(b","2)b*b","2+b-b","2:b;b","2/b=b","2>b?b"],"floats":"/dmCWIKvWU32Xxqcb0Uv#o/Dx]TvN>K/#*du`4UvR7K+NQKvRaTu,hFcb0UvCg*!iUKv~@yi,P+Fo^TvRaTu!8Pcc5Uv7(c^/+eub0Uvr-$:FWKveIdmX2hGwL4333F]ilQc*+;X6+6{ibc;`Fr.X.-:ccPZ~@yix*.JE_Tv^:&HC*{cp5Uv5>47B_lud0Uvt$U>}wLv~@yic,)X-|TvRaTuqWaem6Uv=_f4AhD;0.OSJ``T6=37=4dk7q=_-svx0kxB"},{"name":"D\u1ea7m ph\u1ee5 h\u1ed9p 50x100","color":"#8c9199","opacity":1.0,"verts":"1tdetdftietifudfudeuieuifldeldflielifmdfmdemiemifvdevdfvievifwdfwdewiewifxdexdfxiexifydfydeyieyifzaezafzgezgfAafAaeAgeAgfzhezhfziezifAhfAheAieAifBaeBafBgeBgfCafCaeCgeCgfBheBhfBieBifChfCheCieCif","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbeijkkjlmnomopnmiimjpokpklkoiionpljpjmqrssrtuvwuwxvuqqurxwsxstswqqwvxtrxruyzAAzBCDECEFDCyyCzFEAFABAEyyEDFBzFzCGHIIHJKLMKMNLKGGKHNMINIJIMGGMLNJHNHKOPQQPRSTUSUVTSOOSPVUQVQRQUOOUTVRPVPSWXYYXZ12313421WW1X43Y4YZY3WW324ZX4X156776890!9!#095596#!7#787!55!0#86#69","wires":["1jifjiejdejdfjif","1kifkiekdekdfkif","1kdfjdfjdekdekdf","1kifjifjiekiekif","1kiekdejdejiekie","1kifkdfjdfjifkif","1liflieldeldflif","1mifmiemdemdfmif","1mdfldfldemdemdf","1miflifliemiemif","1miemdeldeliemie","1mifmdfldflifmif","1nifniendendfnif","1oifoieodeodfoif","1odfndfndeodeodf","1oifnifnieoieoif","1oieodendenieoie","1oifodfndfnifoif","1pifpiepdepdfpif","1qifqieqdeqdfqif","1qdfpdfpdeqdeqdf","1qifpifpieqieqif","1qieqdepdepieqie","1qifqdfpdfpifqif","1rgfrgeraerafrgf","1sgfsgesaesafsgf","1safrafraesaesaf","1sgfrgfrgesgesgf","1sgesaeraergesge","1sgfsafrafrgfsgf","1rifrierherhfrif","1sifsiesheshfsif","1shfrhfrhesheshf","1sifrifriesiesif","1siesherheriesie","1sifshfrhfrifsif","1bgfbgebaebafbgf","1cgfcgecaecafcgf","1cafbafbaecaecaf","1cgfbgfbgecgecgf","1cgecaebaebgecge","1cgfcafbafbgfcgf","1bifbiebhebhfbif","1cifciechechfcif","1chfbhfbhechechf","1cifbifbieciecif","1ciechebhebiecie","1cifchfbhfbifcif"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-","1:;","1/=","1>?","1@[","1]^","1_,","1.{","1|}","1~`","2abbb","2cbdb","2ebfb"],"floats":"/dmC|LKvT5W9Y*wc#]R/Cg*!|UKv~@yi$wtGE_Tv^:&HC*{cQ5Uv(5NvONuuSR)I`)KC@:Lv~@yi#mP#NdUv;ZP9*l;fe6UvDm}XT&DuVR)IB5?(W8&%GEKm=1P0Z9Vw.H,&R|+fDoYvnlmFDW{AEc*I&eu[9S9IcAKm;y@.@RuY0[j.OBdunium"},{"name":"L\u1ed1i \u0111i b\u1ea3o tr\u00ec: 4 thanh 24x24 + 2 thanh \u0111\u1ee1 40x80","color":"#d8a526","opacity":1.0,"verts":"1DEgDFrDFgDEreFreEgeFgeErDGgDHrDHgDGreHreGgeHgeGrDIgDJrDJgDIreJreIgeJgeIrDKgDLrDLgDKreLreKgeLgeKrasfasgaBfaBgbsgbsfbBfbBgcsfcsgcBfcBgdsgdsfdBfdBg","facets":"1abcadbefghfeafdfhdgcbegbcfacgfhbdebhijkiljmnopnminlnplokjmojknikonpjlmjpqrsqtruvwxvuqvtvxtwsruwrsvqswvxrturxyzAyBzCDEFDCyDBDFBEAzCEzADyAEDFzBCzFGHIIHJKLMKMNLKGGKHNMINIJGILIMLJHKNJKOPQQPRSTUSUVTSOOSPVUQVQROQTQUTRPSVRS","wires":["1CurCugCtgCtrCur","1eureugetgetreur","1etrCtrCtqCtpCtoCtnCtmCtlCtkCtjCtiCthCtgetgetr","1eurCurCuqCupCuoCunCumCulCukCujCuiCuhCugeugeur","1eugetgCtgCugeug","1euretrCtrCureur","1CwrCwgCvgCvrCwr","1ewrewgevgevrewr","1evrCvrCvqCvpCvoCvnCvmCvlCvkCvjCviCvhCvgevgevr","1ewrCwrCwqCwpCwoCwnCwmCwlCwkCwjCwiCwhCwgewgewr","1ewgevgCvgCwgewg","1ewrevrCvrCwrewr","1CyrCygCxgCxrCyr","1eyreygexgexreyr","1exrCxrCxqCxpCxoCxnCxmCxlCxkCxjCxiCxhCxgexgexr","1eyrCyrCyqCypCyoCynCymCylCykCyjCyiCyhCygeygeyr","1eygexgCxgCygeyg","1eyrexrCxrCyreyr","1CArCAgCzgCzrCAr","1eAreAgezgezreAr","1ezrCzrCzqCzpCzoCznCzmCzlCzkCzjCziCzhCzgezgezr","1eArCArCAqCApCAoCAnCAmCAlCAkCAjCAiCAhCAgeAgeAr","1eAgezgCzgCAgeAg","1eArezrCzrCAreAr","1aBgaBfasfasgaBg","1bBgbBfbsfbsgbBg","1bsgasgasfbsfbsg","1bBgaBgaBfbBfbBg","1bBfbsfasfaBfbBf","1bBgbsgasgaBgbBg","1cBgcBfcsfcsgcBg","1dBgdBfdsfdsgdBg","1dsgcsgcsfdsfdsg","1dBgcBgcBfdBfdBg","1dBfdsfcsfcBfdBf","1dBgdsgcsgcBgdBg"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-"],"floats":"Uh+C|4UvgYOTJQKvRaTuLaFcb0UvF|g1e^Tv(Lu9XUPcc5UvxYR@0+eub0Uv:0$:FWKvHg/kI2hGr^Tv8,D]ilQc_/FDW(6{PBo2T[*,Q.-:)hZ6~@yix*.JO_Tv7H,&!L;cm5Uvn0}X&Nhu@zaW$;q5J)Kv>^Dl)q[L@_Tv8bfI|>|cm6Uv0VX^elD;nEOSD)rSCdX,[hpjZ`|K:10{jO4;Hk[cSnYv9|j6p[hujaS/TlG#PL.x"},{"name":"Nh\u00f3m pin 1 (6 t\u1ea5m) - k\u00e8o nghi\u00eang 40x40","color":"#8c9199","opacity":1.0,"verts":"1nwcnxcywzyxzAwBCxDCwDAxBnpcnocypzyozApBCoDCpDAoBnEcnFcyEzyFzAEBCFDCEDAFBnbcnacybzyazGbHIaJIbJGaHnfcnecyfzyezGfHIeJIfJGeH","facets":"1abcbdcefghfebfdfhdgacegcagbbgfecdedhijkjlkmnopnmjnlnploikmokiojjonmklmlpqrsrtsuvwxvurvtvxtwqsuwsqwrrwvustutxyzAzBACDEFDCDFzzFBCEyCyAyEzzEDCABCBFGHIHJIKLMNLKLNHHNJKMGKGIGMHHMLKIJKJN","wires":["1mldnlcnkcmkdmld","1uljvlivkiukjulj","1ukjmkdnkcvkiukj","1uljmldnlcvliulj","1vlivkinkcnlcvli","1uljukjmkdmldulj","1mpdnpcnocmodmpd","1upjvpivoiuojupj","1uojmodnocvoiuoj","1upjmpdnpcvpiupj","1vpivoinocnpcvpi","1upjuojmodmpdupj","1mrdnrcnqcmqdmrd","1urjvrivqiuqjurj","1uqjmqdnqcvqiuqj","1urjmrdnrcvriurj","1vrivqinqcnrcvri","1urjuqjmqdmrdurj","1mbdnbcnacmadmbd","1sbhtbgtagsahsbh","1sahmadnactagsah","1sbhmbdnbctbgsbh","1tbgtagnacnbctbg","1sbhsahmadmbdsbh","1mfdnfcnecmedmfd","1sfhtfgtegsehsfh","1sehmednectegseh","1sfhmfdnfctfgsfh","1tfgtegnecnfctfg","1sfhsehmedmfdsfh"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178"],"floats":"-nCFc^TvRaTu(bRcd5Uvm]]TNx#Ac0Uvh`GZ~)Kv!&zi2L{LS+J691+2W*|cZ?~#TdD)d*ju6wV>BLB=F|}y~@yi@g3Tg{TvIli]km}d%dw0m9~Y]wCuyH4WupxR2t;*P!in!,o^NIX#rsOBLBed@9cW#FmG;F+82?eURg@v{yd,2r3m!,o^,6O!41+2)t~dWrB0BfTyo9d9z]5Wc+|!J!d4.yckfa0L5coQ"},{"name":"Nh\u00f3m pin 1 (6 t\u1ea5m) - c\u1ed9t ch\u1ed1ng 40x80","color":"#8c9199","opacity":1.0,"verts":"1xycxyzxAcxAzByzBycBAcBAzCycCADCAcCyDEADEycEAcEyDxlcxlzxmcxmzBlzBlcBmcBmzClcCmDCmcClDEmDElcEmcElDxFcxFzxGcxGzBFzBFcBGcBGzCFcCGDCGcCFDEGDEFcEGcEFDHacHaIHbcHbIJaIJacJbcJbIKacKaLKbcKbLMaLMacMbcMbLHfcHfIHgcHgIJfIJfcJgcJgIKfcKfLKgcKgLMfLMfcMgcMgL","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbeijkiljmnopnmnpiiplmokmkjkoiionmjlmlpqrssrtuvwuwxvuqqurxwsxstswqqwvxtrxruyzAyBzCDEFDCDFyyFBCEACAzAEyyEDCzBCBFGHIIHJKLMKMNLKGGKHNMINIJIMGGMLNJHNHKOPQORPSTUVTSTVOOVRSUQSQPQUOOUTSPRSRVWXYYXZ12313421WW1X43Y4YZY3WW324ZX4X156776890!9!#095596#!7#787!55!0#86#69$%&&%()*+)+-*)$$)%-+&-&(&+$$+*-(%-%):;//;=>?@>@[?>::>;[@/[/=/@::@?[=;[;>","wires":["1rkerkcrjcrjerke","1skeskcsjcsjeske","1sjerjerjcsjcsje","1skerkerkcskcske","1skcsjcrjcrkcskc","1skesjerjerkeske","1vkivkcvjcvjivki","1wkiwkcwjcwjiwki","1wjivjivjcwjcwji","1wkivkivkcwkcwki","1wkcwjcvjcvkcwkc","1wkiwjivjivkiwki","1rmermcrlcrlerme","1smesmcslcslesme","1slerlerlcslcsle","1smermermcsmcsme","1smcslcrlcrmcsmc","1smeslerlermesme","1vmivmcvlcvlivmi","1wmiwmcwlcwliwmi","1wlivlivlcwlcwli","1wmivmivmcwmcwmi","1wmcwlcvlcvmcwmc","1wmiwlivlivmiwmi","1roerocrncrneroe","1soesocsncsnesoe","1snernerncsncsne","1soeroerocsocsoe","1socsncrncrocsoc","1soesnerneroesoe","1voivocvncvnivoi","1woiwocwncwniwoi","1wnivnivncwncwni","1woivoivocwocwoi","1wocwncvncvocwoc","1woiwnivnivoiwoi","1pbdpbcpacpadpbd","1qbdqbcqacqadqbd","1qadpadpacqacqad","1qbdpbdpbcqbcqbd","1qbcqacpacpbcqbc","1qbdqadpadpbdqbd","1tbhtbctactahtbh","1ubhubcuacuahubh","1uahtahtacuacuah","1ubhtbhtbcubcubh","1ubcuactactbcubc","1ubhuahtahtbhubh","1pgdpgcpfcpfdpgd","1qgdqgcqfcqfdqgd","1qfdpfdpfcqfcqfd","1qgdpgdpgcqgcqgd","1qgcqfcpfcpgcqgc","1qgdqfdpfdpgdqgd","1tghtgctfctfhtgh","1ughugcufcufhugh","1ufhtfhtfcufcufh","1ughtghtgcugcugh","1ugcufctfctgcugc","1ughufhtfhtghugh"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-","1:;","1/=","1>?","1@[","1]^","1_,","1.{","1|}","1~`","2abbb","2cbdb","2ebfb","2gbhb","2ibjb","2kblb","2mbnb","2obpb","2qbrb","2sbtb","2ubvb","2wbxb","2ybzb","2AbBb","2CbDb"],"floats":"-nCFc^TvRaTu(bRcj5Uv0Pj{C0CHQA7*p6DX!&Kv~@yi4wZL@IC0F]w]LBedhvaWv52Cv`lud0Uv(|J@xELvV@bj,>&ZU`TvWM:HCk)eJ}1:~JN/:m%U(r+,E]$E*W37BTQl;f9@G3q5>,n]:(>e>$r5TdD)-`8[tp7*d0fwXHaAK]fn;f9@hxG6[]w]F3hgCcw?BfTy[9]8/asFs15x_R7I0AzioS=0z=k_ndHB8i]c|V!6e[/P6#?t"},{"name":"Nh\u00f3m pin 1 (6 t\u1ea5m) - x\u00e0 \u0111\u1ec9nh c\u1ed9t ch\u1ed1ng","color":"#8c9199","opacity":1.0,"verts":"1uavuawufvufwxawxavxfvxfwyazyaAyfzyfABaABazBfzBfACDECDFCGECGFHDFHDEHGEHGFIDJIDKIGJIGKLDKLDJLGJLGK","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbeijkkjlmnomopnmiimjpokpklkoiionpljpjmqrssrtuvwuwxvuqqurxwsxstswqqwvxtrxruyzAAzBCDECEFDCyyCzFEAFABAEyyEDFBzFzC","wires":["1mfcmfbmabmacmfc","1nfcnfbnabnacnfc","1nacmacmabnabnac","1nfcmfcmfbnfbnfc","1nfbnabmabmfbnfb","1nfcnacmacmfcnfc","1qfhqfgqagqahqfh","1rfhrfgragrahrfh","1rahqahqagragrah","1rfhqfhqfgrfgrfh","1rfgragqagqfgrfg","1rfhrahqahqfhrfh","1oleoldokdokeole","1plepldpkdpkeple","1pkeokeokdpkdpke","1pleoleoldpldple","1pldpkdokdoldpld","1plepkeokeoleple","1sljsliskiskjslj","1tljtlitkitkjtlj","1tkjskjskitkitkj","1tljsljslitlitlj","1tlitkiskislitli","1tljtkjskjsljtlj"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV"],"floats":"RsJFn_Tv[&GOn0&cRoywnzRwp@guQA7*lCFY:(Kv)0gnY]XL;IC0AInVIf.c~w0L,=Y^?tpun4rFKeEy:D>St_hj]9m#fSXQ89}2R|+f}apT`xmF:>A;|(LGgeu[+z-PD[hjrsNJjt&Fb(GO[9(eNXV:g+v$q3hu*w],3~/6eU}x^VQl]9m#oV|PrsOB`&(ct]7Sr-14EWU&/asF(,uYTcgDIJkjwn{Lt_F0/InVCLggrbw?"},{"name":"Nh\u00f3m pin 1 (6 t\u1ea5m)","color":"#0000ff","opacity":1.0,"verts":"2 W w X Y w Z W B X Y B Z 1 w 2 3 w 4 3 B 4 1 B 2 5 w 6 7 w 8 5 B 6 7 B 8 9 w 0 ! w # ! B # 9 B 0 $ w % & w ( $ B % & B ( ) w * + w - + B - ) B * : w ; / w = : B ; / B = > w ? @ w [ @ B [ > B ? W a X Y a Z W v X Y v Z ] a ^ _ a , _ v , ] v ^ . a { | a } . v { | v } ~ a `ab abbab vbb ~ v `","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbeijkkjlmnomopnmiimjpokpklkoiionpljpjmqrssrtuvwuwxvuqqurxwsxstswqqwvtruxtuyzAAzBCDECEFDCyyCzFEAFABAEyyEDFBzFzCGHIIHJKLMKMNLKGGKHNMINIJIMGGMLNJHNHKOPQQPRSTUSUVTSOOSPVUQVQRQUOOUTVRPVPS","wires":["1zBcABbAwbzwczBc","1CBfDBdDwdCwfCBf","1CwfzwcAwbDwdCwf","1CBfzBcABbDBdCBf","1DBdDwdAwbABbDBd","1CBfCwfzwczBcCBf","1EBgFBeFweEwgEBg","1KBnLBlLwlKwnKBn","1KwnEwgFweLwlKwn","1KBnEBgFBeLBlKBn","1LBlLwlFweFBeLBl","1KBnKwnEwgEBgKBn","1MBoNBmNwmMwoMBo","1OBrPBpPwpOwrOBr","1OwrMwoNwmPwpOwr","1OBrMBoNBmPBpOBr","1PBpPwpNwmNBmPBp","1OBrOwrMwoMBoOBr","1QBsRBqRwqQwsQBs","1UByVBxVwxUwyUBy","1UwyQwsRwqVwxUwy","1UByQBsRBqVBxUBy","1VBxVwxRwqRBqVBx","1UByUwyQwsQBsUBy","1zvcAvbAabzaczvc","1GvjHvhHahGajGvj","1GajzacAabHahGaj","1GvjzvcAvbHvhGvj","1HvhHahAabAvbHvh","1GvjGajzaczvcGvj","1IvkJviJaiIakIvk","1SvuTvtTatSauSvu","1SauIakJaiTatSau","1SvuIvkJviTvtSvu","1TvtTatJaiJviTvt","1SvuSauIakIvkSvu"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-"],"floats":"RndEy^TvCrv]F~ScH=P0g~%#mR8[5&SDdgmCt3hFU%rlgg_JJti+YQm]e3*co>1L=bE*bh9[ekfUd[7Nq}>Tb]1myGLKy;8Si*72j`@c|aJwiwn8yCZUriizc+|!IDZ6Y%2mGIrM~_TvpuQ;W*|cX?~#kza[:wR&R/_.BLB=:D~y~@yilw`38L.zyStBxewea^N-_~#IHniO3?9Pe[)y|C>S9?zi>4Z0An)EkMS;zr@e`XA8LP7F[Ovub%v?p8?(,{8I%lTim]T-Z_v>V1U9S,>f2@}RvlEQ%:|A?{8@Rg@vE-f6#URi~yGG]=JKJ9SBF~Sc?rR0WI1,F^-8ZeDD&4pC,UE:qpXlxft4GO]Y[Hm]xewe3fA-o#~w;71&)F7zrN(Q!un0_;aj(tnK|]JK}I!O}B+cdU}#MP7F3:.NZPeRp8?(ve_Wv&rlO%O-*g(vd*72NrTf;oT6!**Mv!^A}(l%1y-6wi:PXT9mH}8MP&iTATP]W*|c`T}#LUm8f$CHQ>HDe[)yz!rL}VXl>4Z0xk=EQQm]oi&efnKx=bE*u{pONZiR*S7$3VE-*1Gk2L{L]cs6"},{"name":"Nh\u00f3m pin 2 (8 t\u1ea5m) - k\u00e8o nghi\u00eang 40x40","color":"#8c9199","opacity":1.0,"verts":"1uvewvxuyewyxzyABvCByCzvAuoewoxupewpxzpABoCBpCzoAuDewDxuEewExzEABDCBECzDAuiewixulewlxzlABiCBlCziAuaewaxubewbxzbABaCBbCzaAuFewFxuGewGxzGABFCBGCzFA","facets":"1abccbdefghfefhaahbegcecdcgaagfedbebhijkkjlmnopnmnpiipjmokmklkoiionmljmjpqrssrtuvwxvuvxqqxruwsustswqqwvutrurxyzAAzBCDEFDCDFyyFzCEACABAEyyEDCBzCzFGHIIHJKLMNLKLNGGNHKMIKIJIMGGMLKJHKHNOPQQPRSTUVTSTVOOVPSUQSQRQUOOUTSRPSPV","wires":["1snftnetmesmfsnf","1cnkdnjdmjcmkcnk","1cmksmftmedmjcmk","1cnksnftnednjcnk","1dnjdmjtmetnednj","1cnkcmksmfsnfcnk","1spftpetoesofspf","1cpkdpjdojcokcpk","1coksoftoedojcok","1cpkspftpedpjcpk","1dpjdojtoetpedpj","1cpkcoksofspfcpk","1srftretqesqfsrf","1crkdrjdqjcqkcrk","1cqksqftqedqjcqk","1crksrftredrjcrk","1drjdqjtqetredrj","1crkcqksqfsrfcrk","1slftletiesifslf","1clkdljdijcikclk","1ciksiftiedijcik","1clkslftledljclk","1dljdijtietledlj","1clkciksifslfclk","1sbftbetaesafsbf","1cbkdbjdajcakcbk","1caksaftaedajcak","1cbksbftbedbjcbk","1dbjdajtaetbedbj","1cbkcaksafsbfcbk","1shfthetgesgfshf","1chkdhjdgjcgkchk","1cgksgftgedgjcgk","1chkshfthedhjchk","1dhjdgjtgethedhj","1chkcgksgfshfchk"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-"],"floats":"Q#%CA]Tv!^kBtIFc]k6-hv71`-@CRaTu_bScFyw_.{R@1yguj4rFd_i5nniuYr!Z:,Y+2FU35wV>:/#.-_Kvq!Tm@g3Tg{TvIli]km}d%dw0m9~Y`/GuYo[?~,g*o8&%cAKmM|4Nu:?vRw:;_bScG;w_v52C.h6[%?lmdeWMR}|5bF7Fnniuri!Z^6i)_yiFy^bjOQfHbS5vbIV;"},{"name":"Nh\u00f3m pin 2 (8 t\u1ea5m) - c\u1ed9t ch\u1ed1ng 40x80","color":"#8c9199","opacity":1.0,"verts":"1tugtuvtwgtwvxuvxugxwgxwveugewyewgeuyfwyfugfwgfuytpgtpvtqgtqvxpvxpgxqgxqvepgeqyeqgepyfqyfpgfqgfpytzgtzvtAgtAvxzvxzgxAgxAvezgeAyeAgezyfAyfzgfAgfzytkgtkvtmgtmvxkvxkgxmgxmvekgemyemgekyfmyfkgfmgfkytagtavtbgtbvxavxagxbgxbveagebyebgeayfbyfagfbgfaytBgtBvtCgtCvxBvxBgxCgxCveBgeCyeCgeByfCyfBgfCgfBy","facets":"2 a b c c b d e f g e g h f e a a e b h g c h c d c g a a g f h d b h b e i j k i l j m n o p n m n p i i p l m o k m k j k o i i o n m j l m l p q r s s r t u v w u w x v u q q u r x w s x s t s w q q w v x t r x r u y z A y B z C D E F D C D F y y F B C E A C A z A E y y E D C z B C B F G H I I H J K L M K M N L K G G K H N M I N I J I M G G M L N J H N H K O P Q O R P S T U V T S T V O O V R S U Q S Q P Q U O O U T S P R S R V W X Y Y X Z 1 2 3 1 3 4 2 1 W W 1 X 4 3 Y 4 Y Z Y 3 W W 3 2 4 Z X 4 X 1 5 6 7 5 8 6 9 0 ! # 0 9 0 # 5 5 # 8 9 ! 7 9 7 6 7 ! 5 5 ! 0 9 6 8 9 8 # $ % & & % ( ) * + ) + - * ) $ $ ) % - + & - & ( & + $ $ + * - ( % - % ) : ; / : = ; > ? @ [ ? > ? [ : : [ = > @ / > / ; / @ : : @ ? > ; = > = [ ] ^ _ _ ^ , . { | . | } { . ] ] . ^ } | _ } _ , _ | ] ] | { } , ^ } ^ . ~ `ab ~bb `cbdbebfbdbcbdbfb ~ ~fbbbcbebabcbab `abeb ~ ~ebdbcb `bbcbbbfb","wires":["1cojcogcngcnjcoj","1dojdogdngdnjdoj","1dnjcnjcngdngdnj","1dojcojcogdogdoj","1dogdngcngcogdog","1dojdnjcnjcojdoj","1eoleogengenleol","1folfogfngfnlfol","1fnlenlengfngfnl","1foleoleogfogfol","1fogfngengeogfog","1folfnlenleolfol","1cqjcqgcpgcpjcqj","1dqjdqgdpgdpjdqj","1dpjcpjcpgdpgdpj","1dqjcqjcqgdqgdqj","1dqgdpgcpgcqgdqg","1dqjdpjcpjcqjdqj","1eqleqgepgepleql","1fqlfqgfpgfplfql","1fpleplepgfpgfpl","1fqleqleqgfqgfql","1fqgfpgepgeqgfqg","1fqlfplepleqlfql","1csjcsgcrgcrjcsj","1dsjdsgdrgdrjdsj","1drjcrjcrgdrgdrj","1dsjcsjcsgdsgdsj","1dsgdrgcrgcsgdsg","1dsjdrjcrjcsjdsj","1eslesgergerlesl","1fslfsgfrgfrlfsl","1frlerlergfrgfrl","1fsleslesgfsgfsl","1fsgfrgergesgfsg","1fslfrlerleslfsl","1cmjcmgckgckjcmj","1dmjdmgdkgdkjdmj","1dkjckjckgdkgdkj","1dmjcmjcmgdmgdmj","1dmgdkgckgcmgdmg","1dmjdkjckjcmjdmj","1emlemgekgekleml","1fmlfmgfkgfklfml","1fkleklekgfkgfkl","1fmlemlemgfmgfml","1fmgfkgekgemgfmg","1fmlfkleklemlfml","1cbjcbgcagcajcbj","1dbjdbgdagdajdbj","1dajcajcagdagdaj","1dbjcbjcbgdbgdbj","1dbgdagcagcbgdbg","1dbjdajcajcbjdbj","1eblebgeagealebl","1fblfbgfagfalfbl","1falealeagfagfal","1fbleblebgfbgfbl","1fbgfageagebgfbg","1fblfalealeblfbl","1cijcigchgchjcij","1dijdigdhgdhjdij","1dhjchjchgdhgdhj","1dijcijcigdigdij","1digdhgchgcigdig","1dijdhjchjcijdij","1eileigehgehleil","1filfigfhgfhlfil","1fhlehlehgfhgfhl","1fileileigfigfil","1figfhgehgeigfig","1filfhlehleilfil"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-","1:;","1/=","1>?","1@[","1]^","1_,","1.{","1|}","1~`","2abbb","2cbdb","2ebfb","2gbhb","2ibjb","2kblb","2mbnb","2obpb","2qbrb","2sbtb","2ubvb","2wbxb","2ybzb","2AbBb","2CbDb","2EbFb","2GbHb","2IbJb","2KbLb","2MbNb","2ObPb","2QbRb","2SbTb","2UbVb","2WbXb","2YbZb","21b2b"],"floats":"Q#%CA]Tv!^kB.Zwcjtu-iKVKXEY:IEBPo{du~@yi$wtGQ^Tv~HV;DG0cIdw02~l7q6huavaW|Va[BdO&dvaWTdD)d*ju6wV>=3G>*iLv~@yiX(1Z*|TvYZz9.Zwc?ut-:/#.hw`zug~lyoMPT5?v#_!0nwf;XqxX^6i)_yiFy^bjOQfHbS5vbIV;"},{"name":"Nh\u00f3m pin 2 (8 t\u1ea5m) - x\u00e0 \u0111\u1ec9nh c\u1ed9t ch\u1ed1ng","color":"#8c9199","opacity":1.0,"verts":"1IFJIFKILJILKMFKMFJMLJMLKnFNnFOnLNnLOzFOzFNzLNzLOIPJIPKIQJIQKMPKMPJMQJMQKnPNnPOnQNnQOzPOzPNzQNzQO","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbeijkkjlmnomopnmiimjpokpklkoiionpljpjmqrssrtuvwuwxvuqqurxwsxstswqqwvxtrxruyzAAzBCDECEFDCyyCzFEAFABAEyyEDFBzFzC","wires":["1aACaABaFBaFCaAC","1mACmABmFBmFCmAC","1mFCaFCaFBmFBmFC","1mACaACaABmABmAC","1mABmFBlFBkFBjFBiFBhFBgFBfFBeFBdFBcFBbFBaFBaABmAB","1mACmFClFCkFCjFCiFChFCgFCfFCeFCdFCcFCbFCaFCaACmAC","1nAEnADnFDnFEnAE","1zAEzADzFDzFEzAE","1zFEnFEnFDzFDzFE","1zAEnAEnADzADzAE","1zADzFDyFDxFDwFDvFDuFDtFDsFDrFDqFDpFDoFDnFDnADzAD","1zAEzFEyFExFEwFEvFEuFEtFEsFErFEqFEpFEoFEnFEnAEzAE","1aHCaHBaGBaGCaHC","1mHCmHBmGBmGCmHC","1mGCaGCaGBmGBmGC","1mHCaHCaHBmHBmHC","1mHBmGBaGBaHBmHB","1mHCmGCaGCaHCmHC","1nHEnHDnGDnGEnHE","1zHEzHDzGDzGEzHE","1zGEnGEnGDzGDzGE","1zHEnHEnHDzHDzHE","1zHDzGDnGDnHDzHD","1zHEzGEnGEnHEzHE"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV"],"floats":"e[xD_Op%6sNQHfV_|OhV!)wcAtN4f]OKo/ONZ~QYgb^N,JrnAeAD/IX-7Q7R-960fRR9Y*wcR=%)N#PK*C|R$BaZK6^N~@yiYUQE`4Uv`Cb:MQKv6x);YaFc*Jw@;9,Z3KK+S0g,WOn2EMGl~mRE9Z;x!A3:~VBR1%FV`aFc.=[.ct.Z|^Tv~HV;`&(c0U9Ss-14F_huJqwX.OQ%c-Y.5wV>)T%{XELvV@bje[xD&#c%mzRw7qM&sp7*kI/vR.,w1[U9D#_c0y/L4EP>eY|NXNV>?Ck*nogF"},{"name":"Nh\u00f3m pin 2 (8 t\u1ea5m)","color":"#0000ff","opacity":1.0,"verts":"1KELMENKHLMHNOEPQERQHROHPSETUEVSHTUHVWEXYEZYHZWHX1E23E41H23H45E67E87H85H69E0!E#9H0!H#$E%&E(&H($H%KaLMaNKvLMvNOaPQaRQvROvPSaTUaVSvTUvVWaXYaZYvZWvX1a23a41v23v45a67a87v85v69a0!a#9v0!v#$a%&a(&v($v%","facets":"1abccbdefgeghfeaaebhgchcdcgaagfhdbhbeijkkjlmnomopnmiimjpokpklkoiionpljpjmqrssrtuvwuwxvuqqurxwsxstswqqwvtruxtuyzAAzBCDECEFDCyyCzFEAFAByADAEDFBzFzCGHIIHJKLMKMNLKGGKHNMINIJIMGGMLNJHNHKOPQQPRSTUSUVTSOOSPVUQVQRQUOOUTVRPVPSWXYYXZ12313421WW1X43Y4YZY3WW324ZX4X156776890!9!#095596#!7#787!55!0#86#69","wires":["1IHqJHpJEpIEqIHq","1bHtcHrcErbEtbHt","1bEtIEqJEpcErbEt","1bHtIHqJHpcHrbHt","1cHrcErJEpJHpcHr","1bHtbEtIEqIHqbHt","1dHueHseEsdEudHu","1fHygHwgEwfEyfHy","1fEydEueEsgEwfEy","1fHydHueHsgHwfHy","1gHwgEweEseHsgHw","1fHyfEydEudHufHy","1hHziHxiExhEzhHz","1jHCkHAkEAjECjHC","1jEChEziExkEAjEC","1jHChHziHxkHAjHC","1kHAkEAiExiHxkHA","1jHCjEChEzhHzjHC","1lHDmHBmEBlEDlHD","1nHGoHFoEFnEGnHG","1nEGlEDmEBoEFnEG","1nHGlHDmHBoHFnHG","1oHFoEFmEBmHBoHF","1nHGnEGlEDlHDnHG","1IvqJvpJapIaqIvq","1bvtcvrcarbatbvt","1batIaqJapcarbat","1bvtIvqJvpcvrbvt","1cvrcarJapJvpcvr","1bvtbatIaqIvqbvt","1dvuevseasdaudvu","1fvygvwgawfayfvy","1faydaueasgawfay","1fvydvuevsgvwfvy","1gvwgaweasevsgvw","1fvyfaydaudvufvy","1hvzivxiaxhazhvz","1jvCkvAkaAjaCjvC","1jaChaziaxkaAjaC","1jvChvzivxkvAjvC","1kvAkaAiaxivxkvA","1jvCjaChazhvzjvC","1lvDmvBmaBlaDlvD","1nvGovFoaFnaGnvG","1naGlaDmaBoaFnaG","1nvGlvDmvBovFnvG","1ovFoaFmaBmvBovF","1nvGnaGlaDlvDnvG"],"faceColors":[],"facesToFacets":["1ab","1cd","1ef","1gh","1ij","1kl","1mn","1op","1qr","1st","1uv","1wx","1yz","1AB","1CD","1EF","1GH","1IJ","1KL","1MN","1OP","1QR","1ST","1UV","1WX","1YZ","112","134","156","178","190","1!#","1$%","1&(","1)*","1+-","1:;","1/=","1>?","1@[","1]^","1_,","1.{","1|}","1~`","2abbb","2cbdb","2ebfb"],"floats":"RaTu1OrcbT^{-hnC[M5Q.W5E!9]N]Mjm;_xDg_w.ZnWP@tb_[E!;U%wc7l;$#8NS*(8%o/cz=>a;{+9k[.^DkNn)WTx^hqf6S!-u_bScEyw_y)E*FZd;2yb$=,_yqh,>W[@i6jzJ~kO)^:&Hzw+cpgA_+)l{?s9[P/Y?;acRisr$sm]iE@KLz{/GzFC]A}[cE`.(+vmGUuiuG_(?k}z:z7D-~@yis$$.iqOCSv:;(6Ug2r[%m]]T)VuO]jS:Z~o@R:l0]-~2/p$c?%]KFs2vR;0KqpXl4~7C4cd&&_(%p@7Aba!l6jzJ)%6)Z/l{7Be;dYY?YfBK[uXSS1(2U%wc$E0$d[7N0&|ZNF!;Kj:cj4rR&vz0{0O@v&rliK^DbmL+~{uLMW8AY;ilE@KL|cwG6XsJ!k;8QIizN]21^2n*E2t]tIFc#S6-:,Y+&W{Z"}],"compressed":true,"base":"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!#$%&()*+-:;/=>?@[]^_,.{|}~`","baseFloat":",.-0123456789"};
+
+            // Z is up for FreeCAD
+            THREE.Object3D.DEFAULT_UP = new THREE.Vector3(0, 0, 1);
+
+            const defaultWireColor = new THREE.Color('rgb(0,0,0)');
+            const defaultWireLineWidth = 2; // in pixels
+
+            const raycasterObj = []; // list of obj that can mouseover highlight
+
+            const canvas = document.querySelector('#mainCanvas');
+
+            const scene = new THREE.Scene();
+
+            const renderer = new THREE.WebGLRenderer({
+                alpha: true,
+                antialias: true,
+                canvas: canvas
+            }); // Clear bg so we can set it with css
+            renderer.setClearColor(0x000000, 0);
+
+            let renderRequested = false;
+
+            // HemisphereLight gives different colors of light from the top
+            // and bottom simulating reflected light from the 'ground' and
+            // 'sky'
+            scene.add(new THREE.HemisphereLight(0xC7E8FF, 0xFFE3B3, 0.4));
+
+            const dLight1 = new THREE.DirectionalLight(0xffffff, 0.4);
+            dLight1.position.set(5, -2, 3);
+            scene.add(dLight1);
+            const dLight2 = new THREE.DirectionalLight(0xffffff, 0.4);
+            dLight2.position.set(-5, 2, 3);
+            scene.add(dLight2);
+
+            if (data.compressed) {
+                const base = data.base;
+                const baseFloat = data.baseFloat;
+
+                function baseDecode(input) {
+                    const baseCt = base.length;
+                    const output = [];
+                    const len = parseInt(input[0]); // num chars of each element
+                    for (let i = 1; i < input.length; i += len) {
+                        const str = input.substring(i, i + len).trim();
+                        let val = 0;
+                        for (let s = 0; s < str.length; s++) {
+                            const ind = base.indexOf(str[s]);
+                            val += ind * Math.pow(baseCt, s);
+                        }
+                        output.push(val);
+                    }
+                    return output;
+                }
+
+                function floatDecode(input) {
+                    const baseCt = base.length;
+                    const baseFloatCt = baseFloat.length;
+                    let numString = '';
+                    for (let i = 0; i < input.length; i += 4) {
+                        const b90chunk = input.substring(i, i + 4).trim();
+                        let quotient = 0;
+                        for (let s = 0; s < b90chunk.length; s++) {
+                            const ind = base.indexOf(b90chunk[s]);
+                            quotient += ind * Math.pow(baseCt, s);
+                        }
+                        let buffer = '';
+                        for (let s = 0; s < 7; s++) {
+                            buffer = baseFloat[quotient % baseFloatCt] + buffer;
+                            quotient = parseInt(quotient / baseFloatCt);
+                        }
+                        numString += buffer;
+                    }
+                    let trailingCommas = 0;
+                    for (let s = 1; s < 7; s++) {
+                        if (numString[numString.length - s] == baseFloat[0]) {
+                            trailingCommas++;
+                        }
+                    }
+                    numString = numString.substring(0, numString.length - trailingCommas);
+                    return numString;
+                }
+
+                // Decode from base90 and distribute the floats
+                for (const obj of data.objects) {
+                    obj.floats = JSON.parse('[' + floatDecode(obj.floats) + ']');
+                    obj.verts = baseDecode(obj.verts).map(x => obj.floats[x]);
+                    obj.facets = baseDecode(obj.facets);
+                    obj.wires = obj.wires.map(w => baseDecode(w).map(x => obj.floats[x]));
+                    obj.facesToFacets = obj.facesToFacets.map(x => baseDecode(x));
+                }
+            }
+            else {
+                for (const obj of data.objects) {
+                    obj.verts = obj.verts.map(x => parseFloat(x));
+                    obj.wires = obj.wires.map(w => w.map(x => parseFloat(x)))
+                    obj.facesToFacets = obj.facesToFacets.map(w => w.map(x => parseFloat(x)));
+                }
+            }
+            // Get bounds for global clipping
+            const globalMaxMin = [{min: null, max: null},
+                                    {min: null, max: null},
+                                    {min: null, max: null}];
+            for (const obj of data.objects) {
+                for (let v = 0; v < obj.verts.length; v++) {
+                    if (globalMaxMin[v % 3] === null
+                        || obj.verts[v] < globalMaxMin[v % 3].min) {
+                        globalMaxMin[v % 3].min = obj.verts[v];
+                    }
+                    if (globalMaxMin[v % 3] === null
+                        || obj.verts[v] > globalMaxMin[v % 3].max) {
+                        globalMaxMin[v % 3].max = obj.verts[v];
+                    }
+                }
+            }
+            let bigrange = 0;
+            // add a little extra
+            for (const i of globalMaxMin) {
+                const range = i.max - i.min;
+                if (range > bigrange) {
+                    bigrange = range;
+                }
+                i.min -= range * 0.01;
+                i.max += range * 0.01;
+            }
+
+            const camCenter = new THREE.Vector3(
+                0.5 * (globalMaxMin[0].max - globalMaxMin[0].min) + globalMaxMin[0].min,
+                0.5 * (globalMaxMin[1].max - globalMaxMin[1].min) + globalMaxMin[1].min,
+                0.5 * (globalMaxMin[2].max - globalMaxMin[2].min) + globalMaxMin[2].min );
+            const viewSize = 1.5 * bigrange; // make the view area a little bigger than the object
+            const aspectRatio = canvas.clientWidth / canvas.clientHeight;
+            const originalAspect = aspectRatio;
+
+            function initCam(camera) {
+                // XXX this needs to treat the perspective and orthographic
+                // cameras differently
+                camera.position.set(
+                    data.camera.position_x,
+                    data.camera.position_y,
+                    data.camera.position_z);
+                camera.lookAt(camCenter);
+                camera.updateMatrixWorld();
+            }
+
+            let cameraType = data.camera.type;
+            const persCamera = new THREE.PerspectiveCamera(
+                50, aspectRatio, 1, 100000);
+            initCam(persCamera);
+            const orthCamera = new THREE.OrthographicCamera(
+                -aspectRatio * viewSize / 2, aspectRatio * viewSize / 2,
+                viewSize / 2, -viewSize / 2, -100000, 100000);
+            initCam(orthCamera);
+
+            function assignMesh(positions, color, opacity, faces) {
+                const baseGeometry = new THREE.BufferGeometry();
+                baseGeometry.setAttribute('position', new THREE.BufferAttribute(
+                    positions, 3));
+
+                // EdgeSplitModifier is used to combine verts so that smoothing normals can be generated WITHOUT removing the hard edges of the design
+                // REF: https://threejs.org/examples/?q=edge#webgl_modifier_edgesplit - https://github.com/mrdoob/three.js/pull/20535
+                const edgeSplit = new EdgeSplitModifier();
+                const cutOffAngle = 20;
+                const geometry = edgeSplit.modify(
+                    baseGeometry, cutOffAngle * Math.PI / 180);
+                geometry.computeVertexNormals();
+                geometry.computeBoundingSphere();
+
+                const material = new THREE.MeshLambertMaterial({
+                    color: color,
+                    side: THREE.DoubleSide,
+                    vertexColors: false,
+                    opacity: opacity,
+                    transparent: opacity != 1.0,
+                    fog: false
+                });
+
+                const meshobj = new THREE.Mesh(geometry, material);
+                meshobj.name = meshobj.uuid;
+                faces.push(meshobj.uuid);
+                scene.add(meshobj);
+                raycasterObj.push(meshobj);
+            }
+
+            const objects = [];
+            for (const obj of data.objects) {
+                // Each face gets its own material because they each can
+                // have different colors
+                const faces = [];
+                if (obj.facesToFacets.length > 0) {
+                    for (let f=0; f < obj.facesToFacets.length; f++) {
+                        const facecolor = obj.faceColors.length > 0 ? obj.faceColors[f] : obj.color;
+                        const positions = new Float32Array(obj.facesToFacets[f].length * 9);
+                        for (let a=0; a < obj.facesToFacets[f].length; a++) {
+                            for (let b=0; b < 3; b++) {
+                                for (let c=0; c < 3; c++) {
+                                    positions[9 * a + 3 * b + c] = obj.verts[3 * obj.facets[3 * obj.facesToFacets[f][a] + b ] + c ];
+                                }
+                            }
+                        }
+                        assignMesh(positions, facecolor, obj.opacity, faces);
+                    }
+                } else {
+                    // No facesToFacets means that there was a tessellate()
+                    // mismatch inside FreeCAD. Use all facets in object to
+                    // create this mesh
+                    const positions = new Float32Array(obj.facets.length * 3);
+                    for (let a=0; a < obj.facets.length; a++) {
+                        for (let b=0; b < 3; b++) {
+                            positions[3 * a + b] = obj.verts[3 * obj.facets[a] + b];
+                        }
+                    }
+                    assignMesh(positions, obj.color, obj.opacity, faces);
+                }
+
+                // Wires
+                // cannot have lines in WebGL that are wider than 1px due to browser limitations so Line2 workaround lib is used
+                // REF: https://threejs.org/examples/?q=fat#webgl_lines_fat - https://jsfiddle.net/brLk6aud/1/
+                // This material is shared by all wires in this object
+                const wirematerial = new LineMaterial( {
+                    color: defaultWireColor,
+                    linewidth: defaultWireLineWidth,
+                    dashed: false, dashSize: 1, gapSize: 1, dashScale: 3
+                } );
+                wirematerial.resolution.set(
+                    canvas.clientWidth * window.devicePixelRatio,
+                    canvas.clientHeight * window.devicePixelRatio);
+
+                const wires = [];
+                for (const w of obj.wires) {
+                    const wiregeometry = new LineGeometry();
+                    wiregeometry.setPositions(w);
+                    const wire = new Line2(wiregeometry, wirematerial);
+                    wire.computeLineDistances();
+                    wire.scale.set(1, 1, 1);
+                    wire.name = wire.uuid;
+                    scene.add(wire);
+                    wires.push(wire.name);
+                }
+                objects.push({
+                    data: obj,
+                    faces: faces,
+                    wires: wires,
+                    wirematerial: wirematerial,
+                    gui_link: null
+                });
+            }
+
+            // ---- GUI Init ----
+            const gui = new GUI({ width: 300, closeFolders: true });
+            const addFolder = GUI.prototype.addFolder;
+            GUI.prototype.addFolder = function(...args) {
+                return addFolder.call(this, ...args).close();
+            }
+            const guiparams = {
+                wiretype: 'Normal',
+                wirewidth: defaultWireLineWidth,
+                wirecolor: '#' + defaultWireColor.getHexString(),
+                clippingx: 100,
+                clippingy: 100,
+                clippingz: 100,
+                cameraType: cameraType,
+                navright: function() { navChange([1,  0, 0]); },
+                navtop:   function() { navChange([0,  0, 1]); },
+                navfront: function() { navChange([0, -1, 0]); }
+            };
+
+            // ---- Wires ----
+            const wiretypes = { Normal: 'Normal', Dashed: 'Dashed', None: 'None' };
+
+            const wireFolder = gui.addFolder('Wire');
+            wireFolder.add(guiparams, 'wiretype', wiretypes).name('Wire Display').onChange(wireChange);
+            wireFolder.add(guiparams, 'wirewidth').min(1).max(5).step(1).name('Wire Width').onChange(wireChange);
+            wireFolder.addColor(guiparams, 'wirecolor').name('Wire Color').onChange(wireChange);
+
+            function wireChange() {
+                for (const obj of objects) {
+                    const m = obj.wirematerial;
+                    if (m.dashed) {
+                        if (guiparams.wiretype != 'Dashed') {
+                            m.dashed = false;
+                            delete m.defines.USE_DASH;
+                        }
+                    } else {
+                        if (guiparams.wiretype == 'Dashed') {
+                            m.dashed = true;
+                            // Dashed lines require this as of r122. delete if not dashed
+                            m.defines.USE_DASH = ""; // https://discourse.threejs.org/t/dashed-line2-material/10825
+                        }
+                    }
+                    if (guiparams.wiretype == 'None') {
+                        m.visible = false;
+                    } else {
+                        if ((obj.faces.length == 0) | scene.getObjectByName(obj.faces[0]).material.visible){
+                            m.visible = true;
+                        }
+                    }
+                    m.linewidth = guiparams.wirewidth;
+                    m.color = new THREE.Color(guiparams.wirecolor);
+                    m.needsUpdate = true;
+                }
+                requestRender();
+            }
+            wireChange();
+
+            // ---- Clipping ----
+            const clippingFolder = gui.addFolder('Clipping');
+            clippingFolder.add(guiparams, 'clippingx').min(0).max(100).step(1).name('X-Axis Clipping').onChange(clippingChange);
+            clippingFolder.add(guiparams, 'clippingy').min(0).max(100).step(1).name('Y-Axis Clipping').onChange(clippingChange);
+            clippingFolder.add(guiparams, 'clippingz').min(0).max(100).step(1).name('Z-Axis Clipping').onChange(clippingChange);
+
+            const clipPlaneX = new THREE.Plane(new THREE.Vector3( -1, 0, 0 ), 0);
+            const clipPlaneY = new THREE.Plane(new THREE.Vector3( 0, -1, 0 ), 0);
+            const clipPlaneZ = new THREE.Plane(new THREE.Vector3( 0, 0, -1 ), 0);
+
+            function clippingChange() {
+                if (guiparams.clippingx < 100 || guiparams.clippingy < 100 || guiparams.clippingz < 100) {
+                    if (renderer.clippingPlanes.length == 0) {
+                        renderer.clippingPlanes.push(clipPlaneX, clipPlaneY, clipPlaneZ);
+                    }
+                }
+                clipPlaneX.constant = (globalMaxMin[0].max - globalMaxMin[0].min) * guiparams.clippingx / 100.0 + globalMaxMin[0].min;
+                clipPlaneY.constant = (globalMaxMin[1].max - globalMaxMin[1].min) * guiparams.clippingy / 100.0 + globalMaxMin[1].min;
+                clipPlaneZ.constant = (globalMaxMin[2].max - globalMaxMin[2].min) * guiparams.clippingz / 100.0 + globalMaxMin[2].min;
+                requestRender();
+            }
+
+            // ---- Camera & Navigation ----
+            const camFolder = gui.addFolder('Camera');
+            const cameraTypes = { Perspective: 'Perspective', Orthographic: 'Orthographic' };
+            camFolder.add(guiparams, 'cameraType', cameraTypes).name('Camera type').onChange(cameraChange);
+            camFolder.add(guiparams, 'navright').name('View Right');
+            camFolder.add(guiparams, 'navtop').name('View Top');
+            camFolder.add(guiparams, 'navfront').name('View Front');
+
+            function navChange(v) {
+                const t = new THREE.Vector3();
+                new THREE.Box3().setFromObject(scene).getSize(t);
+                persControls.object.position.set(
+                    v[0] * t.x * 2 + camCenter.x,
+                    v[1] * t.y * 2 + camCenter.y,
+                    v[2] * t.z * 2 + camCenter.z);
+                persControls.target = camCenter;
+                persControls.update();
+                orthControls.object.position.set(
+                    v[0] * t.x + camCenter.x,
+                    v[1] * t.y + camCenter.y,
+                    v[2] * t.z + camCenter.z);
+                orthControls.target = camCenter;
+                orthControls.update();
+                // controls.update() implicitly calls requestRender()
+            }
+
+            function cameraChange(v) {
+                cameraType = v;
+                requestRender();
+            }
+
+            const guiObjects = gui.addFolder('Objects');
+            for (const obj of objects) {
+                // Ignore objects with no vertices
+                if (obj.data.verts.length > 0) {
+                    const guiObjData = {
+                        obj: obj, color: obj.data.color, opacity: obj.data.opacity, show: true };
+                    const guiObject = guiObjects.addFolder(obj.data.name);
+                    guiObject.addColor(guiObjData, 'color').name('Color').onChange(GUIObjectChange);
+                    guiObject.add(guiObjData, 'opacity').min(0.0).max(1.0).step(0.05).name('Opacity').onChange(GUIObjectChange);
+                    guiObject.add(guiObjData, 'show').onChange(GUIObjectChange).listen();
+                    obj.gui_link = guiObjData
+                }
+            }
+
+            function GUIObjectChange(v) {
+                for (const f of this.object.obj.faces) {
+                    const m = scene.getObjectByName(f).material;
+                    if (this.property == 'color') {
+                        m.color.setStyle(v);
+                    }
+                    if (this.property == 'opacity') {
+                        m.opacity = v;
+                        m.transparent = (v != 1.0);
+                    }
+                    if (this.property == 'show') {
+                        m.visible = v
+                    }
+                }
+                if (this.property == 'opacity') {
+                    const m = this.object.obj.wirematerial;
+                    m.opacity = v;
+                    m.transparent = (v != 1.0);
+                }
+                if (this.property == 'show') {
+                    const m = this.object.obj.wirematerial;
+                    m.visible = v
+                }
+                requestRender();
+            }
+
+
+            // Make simple orientation arrows and box - REF: http://jsfiddle.net/b97zd1a3/16/
+            const arrowCanvas = document.querySelector('#arrowCanvas');
+            const arrowRenderer = new THREE.WebGLRenderer({
+                alpha: true,
+                canvas: arrowCanvas
+            }); // clear
+            arrowRenderer.setClearColor(0x000000, 0);
+            arrowRenderer.setSize(arrowCanvas.clientWidth * window.devicePixelRatio,
+                                    arrowCanvas.clientHeight * window.devicePixelRatio,
+                                    false);
+
+            const arrowScene = new THREE.Scene();
+
+            const arrowCamera = new THREE.PerspectiveCamera(
+                50, arrowCanvas.clientWidth / arrowCanvas.clientHeight, 1, 500 );
+            arrowCamera.up = persCamera.up; // important!
+
+            const arrowPos = new THREE.Vector3(0, 0, 0);
+            arrowScene.add(new THREE.ArrowHelper(
+                new THREE.Vector3(1, 0, 0), arrowPos, 60, 0x7F2020, 20, 10));
+            arrowScene.add(new THREE.ArrowHelper(
+                new THREE.Vector3(0, 1, 0), arrowPos, 60, 0x207F20, 20, 10));
+            arrowScene.add(new THREE.ArrowHelper(
+                new THREE.Vector3(0, 0, 1), arrowPos, 60, 0x20207F, 20, 10));
+            arrowScene.add(new THREE.Mesh(
+                new THREE.BoxGeometry(40, 40, 40),
+                new THREE.MeshLambertMaterial({ color: 0xaaaaaa })
+            ));
+            arrowScene.add(new THREE.HemisphereLight(0xC7E8FF, 0xFFE3B3, 1.2));
+
+            // Controls
+            const persControls = new OrbitControls(persCamera, renderer.domElement);
+            persControls.target = camCenter; // rotate around center of parts
+            // persControls.enablePan = false;
+            // persControls.enableDamping = true;
+            persControls.update();
+            const orthControls = new OrbitControls(orthCamera, renderer.domElement);
+            orthControls.target = camCenter; // rotate around center of parts
+            // orthControls.enablePan = false;
+            // orthControls.enableDamping = true;
+            orthControls.update();
+
+            function render() {
+                renderRequested = false;
+                persControls.update();
+                if (cameraType == 'Perspective') {
+                    arrowCamera.position.copy(persCamera.position);
+                    arrowCamera.position.sub(persControls.target);
+                }
+                orthControls.update();
+                if (cameraType == 'Orthographic') {
+                    arrowCamera.position.copy(orthCamera.position);
+                    arrowCamera.position.sub(orthControls.target);
+                }
+                arrowCamera.lookAt(arrowScene.position);
+                arrowCamera.position.setLength(200);
+
+                if (cameraType == 'Perspective') {
+                    renderer.render(scene, persCamera);
+                }
+                if (cameraType == 'Orthographic') {
+                    renderer.render(scene, orthCamera);
+                }
+                arrowRenderer.render(arrowScene, arrowCamera);
+            };
+
+            function requestRender() {
+                if (!renderRequested) {
+                    renderRequested = true;
+                    requestAnimationFrame(render);
+                }
+            }
+
+            persControls.addEventListener('change', requestRender);
+            orthControls.addEventListener('change', requestRender);
+            renderer.domElement.addEventListener('mousemove', onMouseMove);
+            renderer.domElement.addEventListener('dblclick', onMouseDblClick);
+            window.addEventListener('resize', onMainCanvasResize, false);
+
+            onMainCanvasResize();
+            requestRender();
+
+            function onMainCanvasResize() {
+                const pixelRatio = window.devicePixelRatio;
+                const width = canvas.clientWidth * pixelRatio | 0;
+                const height = canvas.clientHeight * pixelRatio | 0;
+                const needResize = canvas.width !== width || canvas.height !== height;
+                const aspect = canvas.clientWidth / canvas.clientHeight;
+                if (needResize) {
+                    renderer.setSize(width, height, false);
+
+                    // See https://stackoverflow.com/questions/39373113/three-js-resize-window-not-scaling-properly
+                    const change = originalAspect / aspect;
+                    const newSize = viewSize * change;
+                    orthCamera.left = -aspect * newSize / 2;
+                    orthCamera.right = aspect * newSize  / 2;
+                    orthCamera.top = newSize / 2;
+                    orthCamera.bottom = -newSize / 2;
+                    orthCamera.updateProjectionMatrix();
+
+                    persCamera.aspect = canvas.clientWidth / canvas.clientHeight;
+                    persCamera.updateProjectionMatrix();
+                }
+
+                for (const obj of objects) {
+                    obj.wirematerial.resolution.set(width, height);
+                }
+                requestRender();
+            }
+
+            // Use mouse double click to toggle the gui for the selected object
+            function onMouseDblClick(e){
+                let c = false;
+                if (cameraType == 'Orthographic') {
+                    c = orthCamera;
+                }
+                if (cameraType == 'Perspective') {
+                    c = persCamera;
+                }
+                if (!c) {
+                    return;
+                }
+
+                const raycaster = new THREE.Raycaster();
+                raycaster.setFromCamera(new THREE.Vector2(
+                    (e.clientX / canvas.clientWidth) * 2 - 1,
+                    -(e.clientY / canvas.clientHeight) * 2 + 1),
+                                        c);
+                const intersects = raycaster.intersectObjects(raycasterObj);
+
+                for (const i of intersects) {
+                    const m = i.object;
+                    if (!m.material.visible){continue};
+                    for (const obj of objects) {
+                        for (const face_uuid of obj.faces) {
+                            if (face_uuid == m.uuid) {
+                                obj.gui_link.show = false
+                                obj.wirematerial.visible = false
+                                for (const face of obj.faces) {
+                                    scene.getObjectByName(face).material.visible = false
+                                }
+                                requestRender();
+                                return
+                            }
+                        }
+                    }
+                }
+            }
+
+
+            function onMouseMove(e)  {
+                let c = false;
+                if (cameraType == 'Orthographic') {
+                    c = orthCamera;
+                }
+                if (cameraType == 'Perspective') {
+                    c = persCamera;
+                }
+                if (!c) {
+                    return;
+                }
+
+                const raycaster = new THREE.Raycaster();
+                raycaster.setFromCamera(new THREE.Vector2(
+                    (e.clientX / canvas.clientWidth) * 2 - 1,
+                    -(e.clientY / canvas.clientHeight) * 2 + 1),
+                                        c);
+                const intersects = raycaster.intersectObjects(raycasterObj);
+
+                let chosen = '';
+                for (const i of intersects) {
+                    const m = i.object.material;
+                    if ((m.opacity > 0) & m.visible) {
+                        if (m.emissive.getHex() == 0x000000) {
+                            m.emissive.setHex( 0x777777 );
+                            m.needsUpdate = true;
+                            requestRender();
+                        }
+                        chosen = i.object.name;
+                        break;
+                    }
+                }
+                for (const r of raycasterObj) {
+                    if (r.name == chosen) {
+                        continue;
+                    }
+                    if (r.material.emissive.getHex() != 0x000000) {
+                        r.material.emissive.setHex(0x000000);
+                        r.material.needsUpdate = true;
+                        requestRender();
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>
